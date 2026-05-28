@@ -1,0 +1,1946 @@
+{
+  "niveles": {
+    "principiante": {
+      "nombre": "Principiante",
+      "color": "teal",
+      "descripcion": "Conceptos básicos de Python y POO, ideales para empezar.",
+      "bloques": ["0", "1", "2", "3", "4", "5", "6"]
+    },
+    "intermedio": {
+      "nombre": "Intermedio",
+      "color": "orange",
+      "descripcion": "Estructuras de datos y funciones más de desarrollo.",
+      "bloques": ["7", "8", "9", "10", "11", "12", "14", "15", "16"]
+    },
+    "avanzado": {
+      "nombre": "Avanzado",
+      "color": "red",
+      "descripcion": "Conceptos de POO pura, patrones y diseño de software.",
+      "bloques": ["13", "17", "18", "19"]
+    }
+  },
+  "bloques": {
+    "0": {
+      "titulo": "Bloque 0: Introducción a la POO",
+      "badge": "Principiante",
+      "teoria_html": "<p class='font-semibold text-white'>¿Qué es la POO?</p><p>Es un paradigma que organiza el software alrededor de <strong>objetos</strong>, representando entidades del mundo real.</p><div class='bg-teal-955/40 border-l-4 border-teal-500 p-3 rounded-r-lg my-2 font-medium text-teal-300'>Idea central: POO = Modelar la realidad en código.</div><p class='font-semibold text-white mt-4'>Clase vs Objeto</p><ul class='list-disc pl-5 space-y-1'><li><strong>Clase:</strong> Molde o plantilla que define atributos y métodos (el plano de una casa).</li><li><strong>Objeto:</strong> Instancia real creada a partir del molde (la casa construida).</li></ul>",
+      "ejercicios": [
+        {
+          "id": "ej0_1",
+          "tipo": "analisis",
+          "tag": "Ejercicio 1 · Análisis",
+          "enunciado": "Identificar 5 clases para modelar una Biblioteca",
+          "boton_texto": "Ver Solución",
+          "solucion_clases": ["📖 Libro", "👤 Usuario", "📅 Prestamo", "✍️ Autor", "🏷️ Categoria"],
+          "nota": "Nota del ingeniero: Estas entidades permiten estructurar las relaciones base en cualquier sistema de gestión bibliotecaria."
+        },
+        {
+          "id": "ej0_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Código Python",
+          "enunciado": "Clase Persona con nombre y edad + 3 Objetos",
+          "boton_texto": "Ver Código",
+          "codigo": "class Persona:\n    def __init__(self, nombre, edad):\n        self.nombre = nombre\n        self.edad = edad\n\n# Instanciando 3 objetos diferentes\np1 = Persona(\"Maria\", 20)\np2 = Persona(\"Alejandra\", 22)\np3 = Persona(\"Carlos\", 25)\n\nprint(f\"{p1.nombre} tiene {p1.edad} años.\")\nprint(f\"{p2.nombre} tiene {p2.edad} años.\")\nprint(f\"{p3.nombre} tiene {p3.edad} años.\")",
+          "terminal": "$ python ejercicio2.py\nMaria tiene 20 años.\nAlejandra tiene 22 años.\nCarlos tiene 25 años."
+        },
+        {
+          "id": "ej0_3",
+          "tipo": "concepto",
+          "tag": "Ejercicio 3 · Concepto",
+          "enunciado": "Diferencia entre Clase y Objeto",
+          "boton_texto": "Ver Explicación",
+          "explicacion": "La <strong>Clase</strong> es la plantilla abstracta, el concepto o plano arquitectónico que describe qué propiedades tendrá algo. El <strong>Objeto</strong> es la manifestación concreta y materializada de ese plano, ocupando un espacio en la memoria con datos reales."
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué representa una Clase en POO?",
+          "opciones": [
+            "Un objeto real ejecutándose en memoria.",
+            "Un molde o plano que define atributos y métodos.",
+            "Una función secuencial aislada."
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "Si 'class Persona' es el plano, ¿qué representa una variable instanciada a partir de ella?",
+          "opciones": [
+            "Un Objeto o Instancia.",
+            "Un Atributo estático.",
+            "Un Método constructor."
+          ],
+          "correcta": 0,
+          "xp": 50
+        }
+      ]
+    }, 
+    
+    "1": {
+      "titulo": "BLOQUE 1: EL CONSTRUCTOR __init__",
+      "badge": "Principiante",
+      "teoria_html": "<p class='font-semibold text-white'>¿Qué es el constructor?</p><p>El constructor es un <strong>método especial</strong> que se ejecuta automáticamente cuando se crea un objeto. En Python se escribe <code>__init__</code> y su propósito es inicializar el objeto con sus datos iniciales.</p><p class='font-semibold text-white mt-4'>¿Qué es <code>self</code>?</p><p><code>self</code> representa al objeto actual. Permite guardar atributos dentro de ese objeto específico, por eso cada instancia puede tener sus propios valores.</p><div class='bg-teal-955/40 border-l-4 border-teal-500 p-3 rounded-r-lg my-2 font-medium text-teal-300'>Ejemplo básico: cada objeto creado con <code>__init__</code> puede tener valores distintos.</div><p class='font-semibold text-white mt-4'>Constructor con validación</p><p>El constructor puede validar datos, evitando crear objetos con valores inválidos. Por ejemplo, impedir que un precio sea negativo.</p><p class='font-semibold text-white mt-4'>Parámetros por defecto</p><p>Se pueden definir valores iniciales opcionales. Si no se pasan, se asigna un valor por defecto.</p><p class='font-semibold text-white mt-4'>Constructor alternativo con <code>@classmethod</code></p><p>Permite crear objetos a partir de otras estructuras, como diccionarios, devolviendo una instancia lista para usar.</p><p class='font-semibold text-white mt-4'>Puntos clave</p><ul class='list-disc pl-5 space-y-1'><li><code>__init__</code> inicializa objetos al momento de crearse.</li><li>Se ejecuta automáticamente; no hay que llamarlo.</li><li>Usa <code>self</code> para guardar atributos dentro del objeto.</li><li>No retorna valores.</li><li>Puede recibir parámetros y definir valores por defecto.</li><li>Puede validar datos antes de guardarlos.</li><li>Si no se define, Python crea uno vacío internamente.</li></ul>",
+      "ejercicios": [
+        {
+          "id": "ej1_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Clase Producto",
+          "enunciado": "Crear la clase Producto con código, nombre y precio. Instanciar 2 productos.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Product:\n    def __init__(self, code, name, price):\n        self.code = code\n        self.name = name\n        self.price = price\n\n        if price <= 0:\n            raise ValueError('El precio debe ser mayor a cero.')\n\nproduc1 = Product('P001', 'Cookies', 0.50)\nproduc2 = Product('P002', 'Polaca', 0.75)\nprint(produc1.code, produc1.name, produc1.price)\nprint(produc2.code, produc2.name, produc2.price)",
+          "terminal": "$ python ejercicio1.py\nP001 Cookies 0.5\nP002 Polaca 0.75"
+        },
+        {
+          "id": "ej1_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Clase Student",
+          "enunciado": "Crear la clase Estudiante con nombre y notas=None. Si no hay notas, iniciar lista vacía.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Student:\n    def __init__(self, name, notes=None):\n        self.name = name\n        if notes is None:\n            self.notes = []\n        else:\n            self.notes = notes\n\nstudent1 = Student('Alejandra', [10, 8, 7])\nstudent2 = Student('Valentina')\nprint(student1.name, student1.notes)\nprint(student2.name, student2.notes)",
+          "terminal": "$ python ejercicio2.py\nAlejandra [10, 8, 7]\nValentina []"
+        },
+        {
+          "id": "ej1_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · @classmethod Student_Dict",
+          "enunciado": "Agregar un @classmethod desde_diccionario que cree un Estudiante desde un dict.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Student_Dict:\n    def __init__(self, id_student, name, notes):\n        self.id_student = id_student\n        self.name = name\n        self.notes = notes\n\n    @classmethod\n    def from_dictionary(cls, data):\n        return cls(data['id_student'], data['name'], data['notes'])\n\ndata = {'id_student': 1, 'name': 'Daniel', 'notes': [10, 8, 7]}\nstudent3 = Student_Dict.from_dictionary(data)\nprint(student3.id_student, student3.name, student3.notes)",
+          "terminal": "$ python ejercicio3.py\n1 Daniel [10, 8, 7]"
+        },
+        {
+          "id": "ej1_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Clase Book",
+          "enunciado": "Crear la clase Book con un @classmethod desde_diccionario.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Book:\n    def __init__(self, id_book, nameBook, author, gender):\n        self.id_book = id_book\n        self.nameBook = nameBook\n        self.author = author\n        self.gender = gender\n\n    @classmethod\n    def from_dictionary(cls, data):\n        return cls(data['id_book'], data['name'], data['author'], data['gender'])\n\ndata = {'id_book': 1, 'name': 'North and South', 'author': 'Elizabeth Gaskell', 'gender': 'Romance'}\nbook1 = Book.from_dictionary(data)\nprint(book1.id_book, book1.nameBook, book1.author, book1.gender)",
+          "terminal": "$ python ejercicio4.py\n1 North and South Elizabeth Gaskell Romance"
+        }
+      ],
+        "cuestionario": [
+          {
+            "pregunta": "¿Cuál es la función principal de __init__ en Python?",
+            "opciones": [
+              "Eliminar objetos",
+              "Inicializar atributos del objeto",
+              "Imprimir datos en pantalla"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué representa 'self' dentro de __init__?",
+          "opciones": [
+            "La clase completa",
+            "Un comentario especial",
+            "La instancia actual del objeto"
+          ],
+          "correcta": 2,
+          "xp": 60
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "class Persona:\n   def __init__(self,nombre):\n      self.nombre = nombre\n\np = Persona('Ana')\nprint(p.nombre)",
+          "opciones": [
+            "Persona",
+            "Ana",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 120
+        },
+        {
+          "pregunta": "¿Cuál de estas opciones define correctamente un constructor?",
+          "opciones": [
+            "def constructor():",
+            "def __init__(self):",
+            "def iniciar(self):"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "pregunta": "¿Qué sucede si no definimos un __init__ personalizado?",
+          "opciones": [
+            "Python crea uno automáticamente",
+            "La clase deja de funcionar",
+            "No se pueden crear objetos"
+          ],
+          "correcta": 0,
+          "xp": 80
+        }
+      ]
+    },
+
+    "2": {
+      "titulo": "BLOQUE 2: VARIABLES Y TIPOS DE DATOS",
+      "badge": "Principiante",
+      "teoria_html": "<p class='font-semibold text-white'>Tipos de datos en Python</p><ul class='list-disc pl-5 space-y-1'><li><strong>int:</strong> números enteros</li><li><strong>float:</strong> decimales</li><li><strong>str:</strong> cadenas de texto</li><li><strong>bool:</strong> valores lógicos</li><li><strong>None:</strong> ausencia de valor</li></ul><p class='font-semibold text-white mt-4'>Tipos complejos</p><ul class='list-disc pl-5 space-y-1'><li><strong>list:</strong> colección ordenada y mutable</li><li><strong>tuple:</strong> colección inmutable</li><li><strong>dict:</strong> pares clave-valor</li><li><strong>set:</strong> elementos únicos sin orden</li></ul><p class='font-semibold text-white mt-4'>Acceso por índice y slicing</p><p>Python cuenta desde 0. Se pueden usar índices negativos y rebanado con <code>[inicio:fin]</code>.</p>",
+      "ejercicios": [
+        {
+          "id": "ej2_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Variables simples y complejas",
+          "enunciado": "Declara una variable de cada tipo simple y complejo e imprímelas.",
+          "boton_texto": "Ver Código",
+          "codigo": "intenger = 20\ndecimal = 25.5\nstring = 'Alejandra'\nboolean = True\n\nList = [3, 6, 1, 6, 'Manchas']\nTuple = ('Amarillo', 'Azul', 'Rojo')\ndiccionary = {'name': 'Sofia', 'age': 22}\nSet = set([1, 2, 2, 3, 3])\n\nprint(intenger, decimal, string, boolean)\nprint(List, Tuple, diccionary, Set)",
+          "terminal": "$ python ejercicio1.py\n20 25.5 Alejandra True\n[3, 6, 1, 6, 'Manchas'] ('Amarillo', 'Azul', 'Rojo') {'name': 'Sofia', 'age': 22} {1, 2, 3}"
+        },
+        {
+          "id": "ej2_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Listas y slicing",
+          "enunciado": "Crea una lista con 5 elementos. Imprime el primero, el último y lista[1:4].",
+          "boton_texto": "Ver Código",
+          "codigo": "my_list = ['Apple', 'Banana', 'Cherry', 'Peach', 'Strawberry']\nprint('Full list:', my_list)\nprint('First element:', my_list[0])\nprint('Last element:', my_list[-1])\nprint('Slice portion:', my_list[1:4])",
+          "terminal": "$ python ejercicio2.py\nFull list: ['Apple', 'Banana', 'Cherry', 'Peach', 'Strawberry']\nFirst element: Apple\nLast element: Strawberry\nSlice portion: ['Banana', 'Cherry', 'Peach']"
+        },
+        {
+          "id": "ej2_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Clase DataTester",
+          "enunciado": "Crea una clase con un método que declare un str, una list y un dict. Imprime el primer carácter del texto, el último elemento de la lista y el valor de una clave del dict.",
+          "boton_texto": "Ver Código",
+          "codigo": "class DataTester:\n    def process_data(self):\n        text_var = 'Python'\n        list_var = [10, 20, 30, 40]\n        dict_var = {'username': 'Alejandra', 'level': 'Advanced'}\n\n        first_char = text_var[0]\n        last_element = list_var[-1]\n        dict_value = dict_var['username']\n\n        return first_char, last_element, dict_value\n\ntester = DataTester()\nchar, last, value = tester.process_data()\nprint('First character:', char)\nprint('Last element:', last)\nprint('Dict value:', value)",
+          "terminal": "$ python ejercicio3.py\nFirst character: P\nLast element: 40\nDict value: Alejandra"
+        },
+        {
+          "id": "ej2_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Clase Movie",
+          "enunciado": "Crea una clase con un método que declare una lista y un dict. Imprime el primer actor y el valor de una clave del dict.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Movie:\n    def get_details(self):\n        actors = ['Keira Knightley', 'Matthew Macfadyen', 'Rosamund Pike', 'Simon Woods']\n        info = {'title': 'Pride and Prejuice', 'year': 2005}\n\n        first_actor = actors[0]\n        dict_value = info['title']\n\n        return first_actor, dict_value\n\nmovies = Movie()\nactor, title = movies.get_details()\nprint('First actor:', actor)\nprint('Movie title:', title)",
+          "terminal": "$ python ejercicio4.py\nFirst actor: Keira Knightley\nMovie title: Pride and Prejuice"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué es una variable en Python?",
+          "opciones": [
+            "Un tipo de comentario",
+            "Un espacio para almacenar datos",
+            "Un método especial"
+          ],
+          "correcta": 1,
+          "xp": 40
+        },
+        {
+          "pregunta": "¿Cuál de estos es un tipo de dato entero?",
+          "opciones": [
+            "\"Hola\"",
+            "3.14",
+            "25"
+          ],
+          "correcta": 2,
+          "xp": 40
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "nombre = 'Ana'\nprint(nombre)",
+          "opciones": [
+            "nombre",
+            "Ana",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 80
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "edad = 20\nprint(type(edad))",
+          "opciones": [
+            "<class 'int'>",
+            "<class 'str'>",
+            "<class 'float'>"
+          ],
+          "correcta": 0,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida del siguiente código:",
+          "codigo": "x = 5\ny = 2\nprint(x + y)",
+          "opciones": [
+            "52",
+            "7",
+            "10"
+          ],
+          "correcta": 1,
+          "xp": 90
+        }
+      ]
+    },
+    "3": {
+      "titulo": " BLOQUE 3: OPERADORES",
+      "badge": "Principiante",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Operadores Aritméticos</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>+</span> &rarr; suma</li><li><span class='font-mono text-yellow-400'>-</span> &rarr; resta</li><li><span class='font-mono text-yellow-400'>*</span> &rarr; multiplicación</li><li><span class='font-mono text-yellow-400'>/</span> &rarr; división decimal</li><li><span class='font-mono text-yellow-400'>//</span> &rarr; división entera</li><li><span class='font-mono text-yellow-400'>%</span> &rarr; módulo / residuo</li><li><span class='font-mono text-yellow-400'>**</span> &rarr; potencia</li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Operadores de Comparación</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>==</span> &rarr; igual</li><li><span class='font-mono text-yellow-400'>!=</span> &rarr; diferente</li><li><span class='font-mono text-yellow-400'>&gt;</span> &rarr; mayor</li><li><span class='font-mono text-yellow-400'>&lt;</span> &rarr; menor</li><li><span class='font-mono text-yellow-400'>&gt;=</span> &rarr; mayor o igual</li><li><span class='font-mono text-yellow-400'>&lt;=</span> &rarr; menor o igual</li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Operadores Lógicos</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>and</span> &rarr; ambas condiciones verdaderas</li><li><span class='font-mono text-yellow-400'>or</span> &rarr; al menos una condición verdadera</li><li><span class='font-mono text-yellow-400'>not</span> &rarr; invierte el resultado</li></ul></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-red-400 mb-2'>CONCEPTO CLAVE: == vs is</p><p class='mb-2'><span class='font-mono text-yellow-400'>==</span> compara el <span class='font-semibold text-white'>VALOR</span> (contenido).</p><p class='mb-4'><span class='font-mono text-yellow-400'>is</span> compara la <span class='font-semibold text-white'>REFERENCIA</span> en memoria (&iquest;es el mismo objeto?).</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>a = [1, 2]&#10;b = [1, 2]&#10;c = a</span>&#10;&#10;print(a == b) <span class='text-gray-500'># True &rarr; mismo contenido</span>&#10;print(a is b) <span class='text-gray-500'># False &rarr; objetos distintos en memoria</span>&#10;print(a is c) <span class='text-gray-500'># True &rarr; misma referencia</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Precedencia de operadores (de mayor a menor)</p><ol class='list-decimal pl-5 space-y-1'><li><span class='text-gray-400'>(mayor)</span> &rarr; <span class='font-mono text-yellow-400'>**</span></li><li>&rarr; <span class='font-mono text-yellow-400'>*, /, //, %</span></li><li>&rarr; <span class='font-mono text-yellow-400'>+, -</span></li><li>&rarr; <span class='font-mono text-yellow-400'>==, !=, &gt;, &lt;, &gt;=, &lt;=</span></li><li>&rarr; <span class='font-mono text-yellow-400'>not</span></li><li>&rarr; <span class='font-mono text-yellow-400'>and</span></li><li><span class='text-gray-400'>(menor)</span> &rarr; <span class='font-mono text-yellow-400'>or</span></li></ol></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej3_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Operadores aritméticos",
+          "enunciado": "Con a=20, b=4 imprime todos los operadores aritméticos y sus resultados.",
+          "boton_texto": "Ver Código",
+          "codigo": "a = 20\nb = 4\nprint('Addition =', a + b)\nprint('Subtraction =', a - b)\nprint('Multiplication =', a * b)\nprint('Division =', a / b)\nprint('Modulus =', a % b)\nprint('Exponentiation =', a ** b)\nprint('Floor Division =', a // b)",
+          "terminal": "$ python ejercicio1.py\nAddition = 24\nSubtraction = 16\nMultiplication = 80\nDivision = 5.0\nModulus = 0\nExponentiation = 160000\nFloor Division = 5"
+        },
+        {
+          "id": "ej3_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Igualdad vs Identidad",
+          "enunciado": "Crea dos listas idénticas y demuestra que == es True pero is es False.",
+          "boton_texto": "Ver Código",
+          "codigo": "list_a = [1, 2]\nlist_b = [1, 2]\nprint('List A:', list_a)\nprint('List B:', list_b)\nprint('Using == (Same values?):', list_a == list_b)\nprint('Using is (Same object?):', list_a is list_b)",
+          "terminal": "$ python ejercicio2.py\nList A: [1, 2]\nList B: [1, 2]\nUsing == (Same values?): True\nUsing is (Same object?): False"
+        },
+        {
+          "id": "ej3_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Precedencia de operadores",
+          "enunciado": "Evalúa la expresión x = 2 + 1 * 2 % 2 + (2**1)//2 y explica el orden de evaluación.",
+          "boton_texto": "Ver Código",
+          "codigo": "result = 2 + 1 * 2 % 2 + (2**1)//2\nprint('Expression: 2 + 1 * 2 % 2 + (2**1)//2')\nprint('Final Result:', result)\nprint('Step-by-step Evaluation Order:')\nprint('1. Exponentiation: (2**1) -> 2')\nprint('2. Multiplication: 1 * 2 -> 2')\nprint('3. Modulus: 2 % 2 -> 0')\nprint('4. Floor Division: 2 // 2 -> 1')\nprint('5. Additions: 2 + 0 + 1 -> 3')",
+          "terminal": "$ python ejercicio3.py\nExpression: 2 + 1 * 2 % 2 + (2**1)//2\nFinal Result: 3\nStep-by-step Evaluation Order:\n1. Exponentiation: (2**1) -> 2\n2. Multiplication: 1 * 2 -> 2\n3. Modulus: 2 % 2 -> 0\n4. Floor Division: 2 // 2 -> 1\n5. Additions: 2 + 0 + 1 -> 3"
+        },
+        {
+          "id": "ej3_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Operadores lógicos y de pertenencia",
+          "enunciado": "Demuestra operadores lógicos y de pertenencia con variables booleanas y listas.",
+          "boton_texto": "Ver Código",
+          "codigo": "z = True\nw = False\nlista = [1, 2, 3, 4]\nprint(z and w)\nprint(z or w)\nprint(not z)\nprint(2 in lista)\nprint(5 not in lista)",
+          "terminal": "$ python ejercicio4.py\nFalse\nTrue\nFalse\nTrue\nTrue"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué operador se utiliza para obtener el residuo de una división?",
+          "opciones": [
+            "//",
+            "**",
+            "%"
+          ],
+          "correcta": 2,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué operador lógico devuelve True solo si ambas condiciones son verdaderas?",
+          "opciones": [
+            "or",
+            "not",
+            "and"
+          ],
+          "correcta": 2,
+          "xp": 60
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "x = 10\ny = 5\nprint(x + y)",
+          "opciones": [
+            "105",
+            "15",
+            "50"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "print(10 % 3)",
+          "opciones": [
+            "3",
+            "1",
+            "0"
+          ],
+          "correcta": 1,
+          "xp": 80
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "print(2 ** 3)",
+          "opciones": [
+            "6",
+            "8",
+            "9"
+          ],
+          "correcta": 1,
+          "xp": 90
+        }
+      ]
+    },
+    "4": {
+      "titulo": "BLOQUE 4: ENTRADA Y SALIDA (input / print)",
+      "badge": "Principiante",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>print()</span></p><p class='mb-3'>Muestra información en pantalla. Admite <span class='italic text-gray-300'>f-strings</span>, <span class='font-mono text-yellow-400'>sep</span> y <span class='font-mono text-yellow-400'>end</span>.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>nombre = \"Ana\"&#10;edad = 25&#10;&#10;print(\"Nombre:\", nombre)&#10;print(f\"Nombre: {nombre}, Edad: {edad}\")&#10;print(\"Python\", \"Java\", sep=\" &rarr; \", end=\"!\\n\")</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>input()</span></p><p class='mb-3'>Lee datos del usuario. <span class='text-amber-400'>&and; SIEMPRE devuelve str (texto).</span></p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>nombre = input(\"Ingrese su nombre: \")&#10;edad = int(input(\"Ingrese su edad: \")) <span class='text-gray-500'># casting a int</span>&#10;altura = float(input(\"Ingrese su altura: \")) <span class='text-gray-500'># casting a float</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Casting (conversión de tipos)</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>int()</span> &rarr; convierte a entero</li><li><span class='font-mono text-yellow-400'>float()</span> &rarr; convierte a decimal</li><li><span class='font-mono text-yellow-400'>str()</span> &rarr; convierte a texto</li></ul></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-red-400 mb-2'>Error común</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm block whitespace-pre mb-3'><span class='text-gray-400'>edad = input(\"Edad: \")&#10;print(edad + 5)</span> <span class='text-red-500'># &cross; ERROR: str + int</span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm block whitespace-pre'><span class='text-gray-400'>edad = int(input(\"Edad: \"))&#10;print(edad + 5)</span> <span class='text-green-500'># &checkmark; OK: int + int</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej4_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Entrada y salida con f-string",
+          "enunciado": "Solicita nombre y edad; muestra un mensaje personalizado con f-string.",
+          "boton_texto": "Ver Código",
+          "codigo": "name = input('Enter your name: ')\nage = int(input('Enter your age: '))\nprint(f'Hello, {name}! You are {age} years old.')",
+          "terminal": "$ python ejercicio1.py\nEnter your name: Daniel\nEnter your age: 25\nHello, Daniel! You are 25 years old."
+        },
+        {
+          "id": "ej4_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Suma y promedio",
+          "enunciado": "Lee dos números, calcula su suma y promedio, e imprímelos.",
+          "boton_texto": "Ver Código",
+          "codigo": "num1 = int(input('Enter first number: '))\nnum2 = int(input('Enter second number: '))\n\nsuma = num1 + num2\npromedio = suma / 2\n\nprint('Number 1:', num1, '| Number 2:', num2)\nprint('Sum:', suma)\nprint('Average:', promedio)",
+          "terminal": "$ python ejercicio2.py\nEnter first number: 10\nEnter second number: 20\nNumber 1: 10 | Number 2: 20\nSum: 30\nAverage: 15.0"
+        },
+        {
+          "id": "ej4_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Concatenación sin conversión",
+          "enunciado": "Sin convertir el input, imprime el resultado de número + '5'. ¿Qué pasa?",
+          "boton_texto": "Ver Código",
+          "codigo": "num = input('Enter a number (without converting): ')\nresult = num + '5'\nprint('You entered:', num, '(type:', type(num).__name__, ')')\nprint('Result of num + \"5\" =', result, '<- Concatenation, not addition!')",
+          "terminal": "$ python ejercicio3.py\nEnter a number (without converting): 10\nYou entered: 10 (type: str)\nResult of num + \"5\" = 105 <- Concatenation, not addition!"
+        },
+        {
+          "id": "ej4_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Doble y triple de un número",
+          "enunciado": "Solicita un número y muestra su doble y su triple.",
+          "boton_texto": "Ver Código",
+          "codigo": "num = int(input('Enter a number: '))\nprint(f'El doble de {num} es {num*2}')\nprint(f'El triple de {num} es {num*3}')",
+          "terminal": "$ python ejercicio4.py\nEnter a number: 5\nEl doble de 5 es 10\nEl triple de 5 es 15"
+        }
+      ],
+      "cuestionario":[
+        {
+          "pregunta": "¿Qué función se utiliza para mostrar información en pantalla?",
+          "opciones": [
+            "input()",
+            "print()",
+            "mostrar()"
+          ],
+          "correcta": 1,
+          "xp": 30
+        },
+        {
+          "pregunta": "¿Qué función permite al usuario ingresar datos?",
+          "opciones": [
+            "scan()",
+            "input()",
+            "read()"
+          ],
+          "correcta": 1,
+          "xp": 40
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este código si el usuario escribe 5?",
+          "codigo": "numero = input('Ingrese un número: ')\nprint(numero)",
+          "opciones": [
+            "5",
+            "Ingrese un número:",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 90
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué resultado tendrá este programa si el usuario escribe 10?",
+          "codigo": "edad = int(input('Edad: '))\nprint(edad + 5)",
+          "opciones": [
+            "105",
+            "15",
+            "10"
+          ],
+          "correcta": 1,
+          "xp": 120
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La función print() se usa para mostrar datos en pantalla.",
+          "respuesta": true,
+          "xp": 40
+        }
+      ]
+    },
+    "5": {
+      "titulo": "BLOQUE 5: CONDICIONALES (if / elif / else)",
+      "badge": "Principiante",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Estructura básica</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-yellow-400'>if</span> condicion:&#10;    <span class='text-gray-500'># se ejecuta si es verdadera</span>&#10;<span class='text-yellow-400'>elif</span> otra_condicion:&#10;    <span class='text-gray-500'># si la anterior era falsa y esta verdadera</span>&#10;<span class='text-yellow-400'>else:</span>&#10;    <span class='text-gray-500'># si ninguna fue verdadera</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Ejemplos</p><p class='text-sm text-gray-400 mb-1'># Par o impar</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'>numero = 15&#10;<span class='text-yellow-400'>if</span> numero % 2 == 0:&#10;    print(\"Par\")&#10;<span class='text-yellow-400'>else</span>:&#10;    print(\"Impar\")</span></pre><p class='text-sm text-gray-400 mb-1'># Calificación</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>nota = 85&#10;<span class='text-yellow-400'>if</span> nota &gt;= 90: print(\"A\")&#10;<span class='text-yellow-400'>elif</span> nota &gt;= 80: print(\"B\")&#10;<span class='text-yellow-400'>elif</span> nota &gt;= 70: print(\"C\")&#10;<span class='text-yellow-400'>else</span>: print(\"D\")</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Operador ternario</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>mensaje = \"Mayor de edad\" <span class='text-yellow-400'>if</span> edad &gt;= 18 <span class='text-yellow-400'>else</span> \"Menor de edad\"</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>match-case (Python 3.10+)</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>dia = \"lunes\"&#10;<span class='text-yellow-400'>match</span> dia:&#10;    <span class='text-yellow-400'>case</span> \"lunes\": print(\"Inicio de semana\")&#10;    <span class='text-yellow-400'>case</span> \"viernes\": print(\"Fin laboral\")&#10;    <span class='text-yellow-400'>case _</span>: print(\"Otro día\")</span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-red-400 mb-2'>Evaluación corta (short-circuit)</p><p class='mb-3'>Si la primera condición de un <span class='font-mono text-yellow-400'>and</span> es <span class='text-red-400 font-semibold'>False</span>, Python <span class='font-semibold text-white'>NO</span> evalúa la segunda. Optimiza el rendimiento.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>if</span> edad &gt;= 18 <span class='text-yellow-400'>and</span> tiene_licencia:&#10;    print(\"Puede conducir\")</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej5_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Par o impar",
+          "enunciado": "Programa que determine si un número ingresado es par o impar.",
+          "boton_texto": "Ver Código",
+          "codigo": "number = int(input('Enter an integer number: '))\nresult = 'Even' if number % 2 == 0 else 'Odd'\nprint('Number entered:', number)\nprint(f'Result: {number} is {result}')",
+          "terminal": "$ python ejercicio1.py\nEnter an integer number: 7\nNumber entered: 7\nResult: 7 is Odd"
+        },
+        {
+          "id": "ej5_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Calificación en letras",
+          "enunciado": "Asigna calificación letra (A,B,C,D,F) según nota numérica.",
+          "boton_texto": "Ver Código",
+          "codigo": "grade = float(input('Enter your grade (0-100): '))\nif grade >= 90:\n    letter = 'A'\nelif grade >= 80:\n    letter = 'B'\nelif grade >= 70:\n    letter = 'C'\nelif grade >= 60:\n    letter = 'D'\nelse:\n    letter = 'F'\n\nprint('Grade entered:', grade)\nprint('Letter grade assigned:', letter)\nprint('Scale: A>=90 | B>=80 | C>=70 | D>=60 | F<60')",
+          "terminal": "$ python ejercicio2.py\nEnter your grade (0-100): 85\nGrade entered: 85.0\nLetter grade assigned: B\nScale: A>=90 | B>=80 | C>=70 | D>=60 | F<60"
+        },
+        {
+          "id": "ej5_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Sistema de login",
+          "enunciado": "Sistema de login: usuario=='admin' y password=='123' → Bienvenido; si no → Acceso denegado.",
+          "boton_texto": "Ver Código",
+          "codigo": "user = input('Username: ')\npassword = input('Password: ')\n\nif user == 'admin' and password == '123':\n    msg = 'Welcome, admin! Access granted.'\n    status = 'SUCCESS'\nelse:\n    msg = 'Access denied. Wrong credentials.'\n    status = 'FAILED'\n\nprint(f'User: {user} | Status: {status}')\nprint(msg)",
+          "terminal": "$ python ejercicio3.py\nUsername: admin\nPassword: 123\nUser: admin | Status: SUCCESS\nWelcome, admin! Access granted."
+        },
+        {
+          "id": "ej5_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Clasificación por edad",
+          "enunciado": "Solicita la edad y clasifica en: Early childhood, Childhood, Teenager, Adult, Senior Adult.",
+          "boton_texto": "Ver Código",
+          "codigo": "age = int(input('Enter your age: '))\nif 0 <= age <= 5:\n    classify = 'Early childhood'\nelif 6 <= age <= 11:\n    classify = 'Childhood'\nelif 12 <= age <= 17:\n    classify = 'Teenager'\nelif 18 <= age <= 59:\n    classify = 'Adult'\nelse:\n    classify = 'Senior Adult'\n\nprint('Age admitted:', age)\nprint('Based on your age, you are:', classify)",
+          "terminal": "$ python ejercicio4.py\nEnter your age: 22\nAge admitted: 22\nBased on your age, you are: Adult"
+        }
+      ],
+      "cuestionario":[
+        {
+          "pregunta": "¿Qué palabra clave se utiliza para crear una condición en Python?",
+          "opciones": [
+            "for",
+            "if",
+            "while"
+          ],
+          "correcta": 1,
+          "xp": 40
+        },
+        {
+          "pregunta": "¿Qué bloque se ejecuta si la condición del if es falsa?",
+          "opciones": [
+            "elif",
+            "else",
+            "def"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Para qué sirve elif?",
+          "opciones": [
+            "Para repetir ciclos",
+            "Para evaluar otra condición",
+            "Para imprimir datos"
+          ],
+          "correcta": 1,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Cuál operador se usa para comparar igualdad?",
+          "opciones": [
+            "=",
+            "==",
+            "!="
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "edad = 20\nif edad >= 18:\n   print('Mayor de edad')",
+          "opciones": [
+            "Mayor de edad",
+            "20",
+            "Nada"
+          ],
+          "correcta": 0,
+          "xp": 80
+        }
+      ]
+    },
+    "6": {
+      "titulo": "BLOQUE 6: BUCLES (for / while)",
+      "badge": "Principiante",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>while</span></p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>contador = 1&#10;<span class='text-yellow-400'>while</span> contador &lt;= 3:&#10;    print(f\"Contador: {contador}\")&#10;    contador += 1</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>for</span> con <span class='font-mono text-yellow-400'>range()</span></p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>for</span> i <span class='text-yellow-400'>in</span> range(5): <span class='text-gray-500'># 0,1,2,3,4</span>&#10;    print(i)&#10;&#10;<span class='text-yellow-400'>for</span> i <span class='text-yellow-400'>in</span> range(0, 10, 2): <span class='text-gray-500'># 0,2,4,6,8 (paso 2)</span>&#10;    print(i)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>for</span> sobre colecciones</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>frutas = [\"manzana\", \"pera\", \"uva\"]&#10;<span class='text-yellow-400'>for</span> fruta <span class='text-yellow-400'>in</span> frutas:&#10;    print(fruta)&#10;&#10;<span class='text-yellow-400'>for</span> indice, fruta <span class='text-yellow-400'>in</span> enumerate(frutas):&#10;    print(indice, fruta)&#10;&#10;persona = {\"nombre\": \"Juan\", \"edad\": 25}&#10;<span class='text-yellow-400'>for</span> clave, valor <span class='text-yellow-400'>in</span> persona.items():&#10;    print(clave, valor)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>break</span> y <span class='font-mono text-yellow-400'>continue</span></p><p class='text-sm text-gray-400 mb-1'># break: termina el bucle</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>for</span> i <span class='text-yellow-400'>in</span> range(5):&#10;    <span class='text-yellow-400'>if</span> i == 3: <span class='text-yellow-400'>break</span>&#10;    print(i) <span class='text-gray-500'># imprime 0,1,2</span></span></pre><p class='text-sm text-gray-400 mb-1'># continue: salta la iteración actual</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>for</span> i <span class='text-yellow-400'>in</span> range(5):&#10;    <span class='text-yellow-400'>if</span> i == 2: <span class='text-yellow-400'>continue</span>&#10;    print(i) <span class='text-gray-500'># imprime 0,1,3,4</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>List Comprehension</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-3'><span class='text-gray-400'>cuadrados = [x**2 <span class='text-yellow-400'>for</span> x <span class='text-yellow-400'>in</span> range(5)]&#10;<span class='text-gray-500'># [0, 1, 4, 9, 16]</span></span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-3'><span class='text-gray-400'>pares = [x <span class='text-yellow-400'>for</span> x <span class='text-yellow-400'>in</span> range(10) <span class='text-yellow-400'>if</span> x % 2 == 0]&#10;<span class='text-gray-500'># [0, 2, 4, 6, 8]</span></span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>cubos = {x: x**3 <span class='text-yellow-400'>for</span> x <span class='text-yellow-400'>in</span> range(4)}&#10;<span class='text-gray-500'># {0:0, 1:1, 2:8, 3:27}</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej6_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Bucle while",
+          "enunciado": "Imprime los números del 1 al 10 con while.",
+          "boton_texto": "Ver Código",
+          "codigo": "counter = 1\nwhile counter <= 10:\n    print(counter)\n    counter += 1",
+          "terminal": "$ python ejercicio1.py\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+        },
+        {
+          "id": "ej6_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Enumerate en lista",
+          "enunciado": "Recorre una lista de frutas con enumerate() e imprime índice y nombre.",
+          "boton_texto": "Ver Código",
+          "codigo": "fruits = ['Apple', 'Banana', 'Cherry', 'Mango', 'Strawberry']\nfor index, fruit in enumerate(fruits):\n    print(f'[{index}] {fruit}')",
+          "terminal": "$ python ejercicio2.py\n[0] Apple\n[1] Banana\n[2] Cherry\n[3] Mango\n[4] Strawberry"
+        },
+        {
+          "id": "ej6_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · List comprehension",
+          "enunciado": "Crea lista de cuadrados de pares del 1 al 10 usando list comprehension.",
+          "boton_texto": "Ver Código",
+          "codigo": "squares_of_evens = [x**2 for x in range(1, 11) if x % 2 == 0]\nprint('Squares of even numbers:', squares_of_evens)",
+          "terminal": "$ python ejercicio3.py\nSquares of even numbers: [4, 16, 36, 64, 100]"
+        },
+        {
+          "id": "ej6_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Suma de números",
+          "enunciado": "Suma los números del 1 al 100 usando un bucle for.",
+          "boton_texto": "Ver Código",
+          "codigo": "addition = 0\nfor i in range(1, 101):\n    addition += i\nprint('The sum of the numbers from 1 to 100 is:', addition)",
+          "terminal": "$ python ejercicio4.py\nThe sum of the numbers from 1 to 100 is: 5050"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué bucle se ejecuta mientras una condición sea verdadera?",
+          "opciones": [
+            "for",
+            "while",
+            "elif"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué función suele utilizarse con for para repetir un número de veces?",
+          "opciones": [
+            "type()",
+            "range()",
+            "input()"
+          ],
+          "correcta": 1,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Cuál es el riesgo de un while mal construido?",
+          "opciones": [
+            "Crear una función",
+            "Generar un bucle infinito",
+            "Eliminar variables"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "for i in range(3):\n   print(i)",
+          "opciones": [
+            "1 2 3",
+            "0 1 2",
+            "0 1 2 3"
+          ],
+          "correcta": 1,
+          "xp": 90
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida del siguiente programa:",
+          "codigo": "for letra in 'PY':\n   print(letra)",
+          "opciones": [
+            "PY",
+            "P Y",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 100
+        }
+      ]
+    },
+    "7": {
+      "titulo": "BLOQUE 7: FUNCIONES",
+      "badge": "Intermedio",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Estructura básica</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>sumar</span>(a, b):&#10;    <span class='text-yellow-400'>return</span> a + b&#10;&#10;print(sumar(5, 3)) <span class='text-gray-500'># 8</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Parámetros por defecto y retorno múltiple</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>presentarse</span>(nombre, edad=25):&#10;    <span class='text-yellow-400'>return</span> f\"{nombre} tiene {edad} años\"</span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>dividir</span>(a, b):&#10;    <span class='text-yellow-400'>return</span> a // b, a % b <span class='text-gray-500'># retorna tupla</span>&#10;&#10;cociente, resto = dividir(10, 3)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>*args</span> y <span class='font-mono text-yellow-400'>**kwargs</span></p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>sumar_varios</span>(*numeros): <span class='text-gray-500'># múltiples posicionales</span>&#10;    <span class='text-yellow-400'>return</span> sum(numeros)&#10;&#10;<span class='text-yellow-400'>def</span> <span class='text-blue-400'>mostrar_datos</span>(**datos): <span class='text-gray-500'># múltiples con nombre</span>&#10;    <span class='text-yellow-400'>for</span> clave, valor <span class='text-yellow-400'>in</span> datos.items():&#10;        print(clave, valor)&#10;&#10;sumar_varios(1, 2, 3, 4)&#10;mostrar_datos(nombre=\"Ana\", edad=25)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Funciones lambda</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>cuadrado = <span class='text-yellow-400'>lambda</span> x: x**2&#10;print(cuadrado(4)) <span class='text-gray-500'># 16</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Recursividad</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-3'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>factorial</span>(n):&#10;    <span class='text-yellow-400'>if</span> n == 0: <span class='text-yellow-400'>return</span> 1 <span class='text-gray-500'># caso base</span>&#10;    <span class='text-yellow-400'>return</span> n * factorial(n - 1) <span class='text-gray-500'># llamada recursiva</span>&#10;&#10;print(factorial(5)) <span class='text-gray-500'># 120</span></span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>fibonacci</span>(n):&#10;    <span class='text-yellow-400'>if</span> n &lt;= 1: <span class='text-yellow-400'>return</span> n&#10;    <span class='text-yellow-400'>return</span> fibonacci(n-1) + fibonacci(n-2)&#10;&#10;print(fibonacci(6)) <span class='text-gray-500'># 8</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej7_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Función doble",
+          "enunciado": "Función que calcule el doble de un número.",
+          "boton_texto": "Ver Código",
+          "codigo": "def double(x):\n    return x * 2\n\nnum = int(input('Enter a number: '))\nprint(f'Result -> double({num}) = {double(num)}')",
+          "terminal": "$ python ejercicio1.py\nEnter a number: 5\nResult -> double(5) = 10"
+        },
+        {
+          "id": "ej7_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Suma con *args",
+          "enunciado": "Función que sume todos los elementos de una lista con *args.",
+          "boton_texto": "Ver Código",
+          "codigo": "def sum_all(*numbers):\n    return sum(numbers)\n\nprint('Result -> sum_all(1,2,3,4) =', sum_all(1,2,3,4))",
+          "terminal": "$ python ejercicio2.py\nResult -> sum_all(1,2,3,4) = 10"
+        },
+        {
+          "id": "ej7_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Factorial recursivo",
+          "enunciado": "Función recursiva para calcular el factorial de n.",
+          "boton_texto": "Ver Código",
+          "codigo": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nnum = int(input('Enter a positive integer: '))\nprint(f'Result -> factorial({num}) = {factorial(num)}')",
+          "terminal": "$ python ejercicio3.py\nEnter a positive integer: 5\nResult -> factorial(5) = 120"
+        },
+        {
+          "id": "ej7_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Promedio de lista",
+          "enunciado": "Función que calcule el promedio de una lista de números ingresados por el usuario.",
+          "boton_texto": "Ver Código",
+          "codigo": "def average(lista):\n    return sum(lista) / len(lista)\n\namount = int(input('How many numbers do you want to enter? '))\nnums = []\nfor i in range(amount):\n    num = int(input(f'Enter the number {i+1}: '))\n    nums.append(num)\n\nprint(f'The average is: {average(nums):.2f}')",
+          "terminal": "$ python ejercicio4.py\nHow many numbers do you want to enter? 3\nEnter the number 1: 10\nEnter the number 2: 20\nEnter the number 3: 30\nThe average is: 20.00"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué palabra clave se utiliza para definir una función en Python?",
+          "opciones": [
+            "func",
+            "define",
+            "def"
+          ],
+          "correcta": 2,
+          "xp": 40
+        },
+        {
+          "pregunta": "¿Cuál es el objetivo principal de una función?",
+          "opciones": [
+            "Repetir código innecesario",
+            "Organizar y reutilizar código",
+            "Crear variables automáticas"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida del siguiente programa:",
+          "codigo": "def suma(a,b):\n   return a + b\n\nprint(suma(2,3))",
+          "opciones": [
+            "23",
+            "5",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este programa?",
+          "codigo": "def multiplicar(x,y):\n   return x * y\n\nresultado = multiplicar(4,2)\nprint(resultado)",
+          "opciones": [
+            "8",
+            "42",
+            "6"
+          ],
+          "correcta": 0,
+          "xp": 110
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este código?",
+          "codigo": "def mensaje(nombre):\n   print('Hola', nombre)\n\nmensaje('Ana')",
+          "opciones": [
+            "Hola Ana",
+            "Ana",
+            "Hola nombre"
+          ],
+          "correcta": 0,
+          "xp": 90
+        }
+      ]
+    }, 
+    "8": {
+      "titulo": " BLOQUE 8: LISTAS",
+      "badge": "Intermedio",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 8: LISTAS</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Métodos principales</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>append(x)</span> &rarr; agregar al final</li><li><span class='font-mono text-yellow-400'>extend(L)</span> &rarr; agregar múltiples elementos</li><li><span class='font-mono text-yellow-400'>insert(i, x)</span> &rarr; insertar en posición i</li><li><span class='font-mono text-yellow-400'>pop()</span> &rarr; eliminar y retornar el último</li><li><span class='font-mono text-yellow-400'>remove(x)</span> &rarr; eliminar primera ocurrencia de x</li><li><span class='font-mono text-yellow-400'>sort()</span> &rarr; ordenar <span class='italic text-gray-400'>in-place</span></li><li><span class='font-mono text-yellow-400'>reverse()</span> &rarr; invertir <span class='italic text-gray-400'>in-place</span></li><li><span class='font-mono text-yellow-400'>clear()</span> &rarr; vaciar la lista</li><li><span class='font-mono text-yellow-400'>copy()</span> &rarr; copia superficial</li><li><span class='font-mono text-yellow-400'>count(x)</span> &rarr; contar ocurrencias de x</li><li><span class='font-mono text-yellow-400'>index(x)</span> &rarr; posición de x</li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Funciones integradas sobre listas</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>nums = [10, 5, 8, 1, 9]&#10;&#10;print(len(nums)) <span class='text-gray-500'># 5</span>&#10;print(sum(nums)) <span class='text-gray-500'># 33</span>&#10;print(max(nums)) <span class='text-gray-500'># 10</span>&#10;print(min(nums)) <span class='text-gray-500'># 1</span>&#10;&#10;print(sorted(nums)) <span class='text-gray-500'># [1, 5, 8, 9, 10] &mdash; NO modifica original</span>&#10;nums.sort()         <span class='text-gray-500'># [1, 5, 8, 9, 10] &mdash; S&Iacute; modifica original</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-red-400 mb-2'>CONCEPTO CLAVE &mdash; referencia vs copia</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>lista = [1, 2, 3]&#10;copia_ref = lista        <span class='text-gray-500'># misma referencia</span>&#10;copia_real = lista.copy() <span class='text-gray-500'># objeto nuevo</span>&#10;&#10;copia_ref.append(4)&#10;&#10;print(lista)      <span class='text-gray-500'># [1, 2, 3, 4] &larr; también cambió</span>&#10;print(copia_real) <span class='text-gray-500'># [1, 2, 3] &larr; no cambió</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej8_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Listas y append()",
+          "enunciado": "Crea una lista, agrégale 3 elementos con append(), ordénala y muéstrala.",
+          "boton_texto": "Ver Código",
+          "codigo": "my_list = [15, 3, 42]\nmy_list.append(8)\nmy_list.append(27)\nmy_list.append(1)\n\nprint('Created list:', [15, 3, 42])\nprint('After append:', my_list)\nprint('Sorted list:', sorted(my_list))",
+          "terminal": "$ python ejercicio1.py\nCreated list: [15, 3, 42]\nAfter append: [15, 3, 42, 8, 27, 1]\nSorted list: [1, 3, 8, 15, 27, 42]"
+        },
+        {
+          "id": "ej8_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Operaciones con listas",
+          "enunciado": "Calcula suma, máximo y mínimo de [5,3,8,1,9,3].",
+          "boton_texto": "Ver Código",
+          "codigo": "nums = [5, 3, 8, 1, 9, 3]\nprint('List:', nums)\nprint('len() =', len(nums))\nprint('sum() =', sum(nums))\nprint('max() =', max(nums))\nprint('min() =', min(nums))",
+          "terminal": "$ python ejercicio2.py\nList: [5, 3, 8, 1, 9, 3]\nlen() = 6\nsum() = 29\nmax() = 9\nmin() = 1"
+        },
+        {
+          "id": "ej8_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Referencia vs copia",
+          "enunciado": "¿Qué pasa si haces copia=lista y luego copia.append(4)? ¿Por qué?",
+          "boton_texto": "Ver Código",
+          "codigo": "original = [1, 2, 3]\nref_copy = original\nreal_copy = original.copy()\n\nref_copy.append(4)\n\nprint('original =', original, '<- changed!')\nprint('ref_copy =', ref_copy, '<- same object')\nprint('real_copy =', real_copy, '<- independent copy')",
+          "terminal": "$ python ejercicio3.py\noriginal = [1, 2, 3, 4] <- changed!\nref_copy = [1, 2, 3, 4] <- same object\nreal_copy = [1, 2, 3] <- independent copy"
+        },
+        {
+          "id": "ej8_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Eliminar duplicados",
+          "enunciado": "Elimina duplicados de una lista usando set().",
+          "boton_texto": "Ver Código",
+          "codigo": "numbers = [1, 2, 3, 2, 4, 1, 5]\nunique_numbers = list(set(numbers))\n\nprint('Original list:', numbers)\nprint('Unique list:', unique_numbers)",
+          "terminal": "$ python ejercicio4.py\nOriginal list: [1, 2, 3, 2, 4, 1, 5]\nUnique list: [1, 2, 3, 4, 5]"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué estructura se utiliza para almacenar varios elementos en Python?",
+          "opciones": [
+            "if",
+            "lista",
+            "función"
+          ],
+          "correcta": 1,
+          "xp": 40
+        },
+        {
+          "pregunta": "¿Con qué símbolos se crean las listas?",
+          "opciones": [
+            "()",
+            "{}",
+            "[]"
+          ],
+          "correcta": 2,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué método agrega un elemento al final de una lista?",
+          "opciones": [
+            "append()",
+            "add()",
+            "insertar()"
+          ],
+          "correcta": 0,
+          "xp": 60
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "lista = [10,20]\nlista.append(30)\nprint(lista)",
+          "opciones": [
+            "[10,20]",
+            "[10,20,30]",
+            "[30]"
+          ],
+          "correcta": 1,
+          "xp": 110
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "datos = ['Ana',25,True]\nprint(datos[2])",
+          "opciones": [
+            "Ana",
+            "25",
+            "True"
+          ],
+          "correcta": 2,
+          "xp": 100
+        }
+      ]
+    },
+    "9": {
+      "titulo": "BLOQUE 9: TUPLAS",
+      "badge": "Intermedio",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'>Las tuplas son <span class='font-semibold text-red-400'>INMUTABLES</span>: no se pueden modificar tras crearse. Son más rápidas que las listas y se usan cuando los datos no deben cambiar.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>lista = [1, 2, 3]&#10;lista[0] = 10 <span class='text-green-500'># &checkmark; permitido</span>&#10;&#10;tupla = (1, 2, 3)&#10;tupla[0] = 10 <span class='text-red-500'># &cross; TypeError: inmutable</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Métodos disponibles</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>count(x)</span> &rarr; contar ocurrencias de x</li><li><span class='font-mono text-yellow-400'>index(x)</span> &rarr; posición de x</li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Unpacking (desempaquetado)</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>a, b, c = (1, 2, 3)&#10;&#10;primero, *resto, ultimo = (1, 2, 3, 4, 5)&#10;<span class='text-gray-500'># primero=1, resto=[2,3,4], ultimo=5</span>&#10;&#10;coordenadas = [(1,2), (3,4)]&#10;<span class='text-yellow-400'>for</span> x, y <span class='text-yellow-400'>in</span> coordenadas:&#10;    print(f\"x={x}, y={y}\")</span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Conversión</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>lista_temp = list(tupla) <span class='text-gray-500'># tuple &rarr; list (para modificar)</span>&#10;lista_temp.append(6)&#10;nueva_tupla = tuple(lista_temp)</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej9_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Tupla inmutable",
+          "enunciado": "Crea una tupla con 4 elementos. Intenta modificar el primero y observa el error.",
+          "boton_texto": "Ver Código",
+          "codigo": "my_tuple = (10, 20, 30, 40)\ntry:\n    my_tuple[0] = 99\nexcept TypeError as e:\n    print('TypeError caught:', e)\n\nprint('Tuples are IMMUTABLE — elements cannot be changed.')",
+          "terminal": "$ python ejercicio1.py\nTypeError caught: 'tuple' object does not support item assignment\nTuples are IMMUTABLE — elements cannot be changed."
+        },
+        {
+          "id": "ej9_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Tuple unpacking",
+          "enunciado": "Usa unpacking para asignar los valores (100,200,300,400) → a, b, *resto.",
+          "boton_texto": "Ver Código",
+          "codigo": "data = (100, 200, 300, 400)\na, b, *rest = data\nprint('Tuple:', data)\nprint('a =', a)\nprint('b =', b)\nprint('rest =', rest)",
+          "terminal": "$ python ejercicio2.py\nTuple: (100, 200, 300, 400)\na = 100\nb = 200\nrest = [300, 400]"
+        },
+        {
+          "id": "ej9_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Recorrer coordenadas",
+          "enunciado": "Recorre una lista de coordenadas (tuplas) con for e imprime x e y.",
+          "boton_texto": "Ver Código",
+          "codigo": "coordinates = [(1, 2), (3, 4), (5, 6), (0, -1)]\nfor i, (x, y) in enumerate(coordinates):\n    print(f'Point {i}: x={x}, y={y}')",
+          "terminal": "$ python ejercicio3.py\nPoint 0: x=1, y=2\nPoint 1: x=3, y=4\nPoint 2: x=5, y=6\nPoint 3: x=0, y=-1"
+        },
+        {
+          "id": "ej9_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Conversión lista a tupla",
+          "enunciado": "Convierte una lista en tupla y demuestra que sigue siendo inmutable.",
+          "boton_texto": "Ver Código",
+          "codigo": "my_list = [10, 20, 30, 40]\nmy_tuple = tuple(my_list)\ntry:\n    my_tuple[0] = 99\nexcept TypeError as e:\n    print('Caught Error:', e)\n\nprint('Original list:', my_list)\nprint('Created tuple:', my_tuple)\nprint('Conclusion: Converted tuples retain immutability.')",
+          "terminal": "$ python ejercicio4.py\nCaught Error: 'tuple' object does not support item assignment\nOriginal list: [10, 20, 30, 40]\nCreated tuple: (10, 20, 30, 40)\nConclusion: Converted tuples retain immutability."
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué estructura de datos es similar a una lista pero inmutable?",
+          "opciones": [
+            "Diccionario",
+            "Tupla",
+            "Función"
+          ],
+          "correcta": 1,
+          "xp": 40
+        },
+        {
+          "pregunta": "¿Con qué símbolos se crean las tuplas?",
+          "opciones": [
+            "[]",
+            "{}",
+            "()"
+          ],
+          "correcta": 2,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué significa que una tupla sea inmutable?",
+          "opciones": [
+            "Que puede cambiarse fácilmente",
+            "Que no puede modificarse después de creada",
+            "Que elimina datos automáticamente"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "numeros = (1,2,3)\nprint(len(numeros))",
+          "opciones": [
+            "2",
+            "3",
+            "1"
+          ],
+          "correcta": 1,
+          "xp": 90
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "tupla = ('rojo','verde','azul')\nprint(tupla[2])",
+          "opciones": [
+            "rojo",
+            "verde",
+            "azul"
+          ],
+          "correcta": 2,
+          "xp": 100
+        }
+      ]
+    },
+    "10": {
+      "titulo": "BLOQUE 10: DICCIONARIOS",
+      "badge": "Intermedio",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'>Estructura de pares <span class='font-semibold text-yellow-400'>clave:valor</span>. Base de JSON, APIs y configuraciones.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>persona = {&#10;    \"nombre\": \"Juan\",&#10;    \"edad\": 25,&#10;    \"hobbies\": [\"música\", \"deportes\"]&#10;}</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Acceso y modificación</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>print(persona[\"nombre\"]) <span class='text-gray-500'># Juan</span>&#10;print(persona.get(\"telefono\", \"No existe\")) <span class='text-gray-500'># acceso seguro</span>&#10;&#10;persona[\"edad\"] = 26       <span class='text-gray-500'># modificar</span>&#10;persona[\"telefono\"] = \"099...\" <span class='text-gray-500'># agregar</span>&#10;&#10;<span class='text-yellow-400'>del</span> persona[\"telefono\"]   <span class='text-gray-500'># eliminar</span>&#10;persona.pop(\"edad\")        <span class='text-gray-500'># eliminar y retornar</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Métodos útiles</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>print(list(persona.keys()))   <span class='text-gray-500'># lista de claves</span>&#10;print(list(persona.values())) <span class='text-gray-500'># lista de valores</span>&#10;print(list(persona.items()))  <span class='text-gray-500'># lista de tuplas (k,v)</span>&#10;&#10;persona.update({\"apellido\": \"Pérez\"}) <span class='text-gray-500'># combinar</span>&#10;copia = persona.copy()</span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Dict comprehension y anidados</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'>cuadrados = {x: x**2 <span class='text-yellow-400'>for</span> x <span class='text-yellow-400'>in</span> range(5)}&#10;<span class='text-gray-500'># {0:0, 1:1, 2:4, 3:9, 4:16}</span></span></pre><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>universidad = {&#10;    \"estudiante\": {\"nombre\": \"María\", \"edad\": 20},&#10;    \"profesor\": {\"nombre\": \"Carlos\", \"materia\": \"POO\"},&#10;}&#10;&#10;print(universidad[\"estudiante\"][\"nombre\"]) <span class='text-gray-500'># María</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej10_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Acceso a diccionario",
+          "enunciado": "Crea un dict de persona con nombre, edad y ciudad. Accede con [] y con get().",
+          "boton_texto": "Ver Código",
+          "codigo": "person = {'name': 'Pedro', 'age': 20, 'city': 'Babahoyo'}\n\nprint('Dict:', person)\nprint(\"person['name'] =\", person['name'])\nprint(\"person.get('city') =\", person.get('city'))\nprint(\"person.get('phone','Not found') =\", person.get('phone','Not found'))",
+          "terminal": "$ python ejercicio1.py\nDict: {'name': 'Pedro', 'age': 20, 'city': 'Babahoyo'}\nperson['name'] = Pedro\nperson.get('city') = Babahoyo\nperson.get('phone','Not found') = Not found"
+        },
+        {
+          "id": "ej10_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Iterar items de dict",
+          "enunciado": "Itera sobre los items del dict e imprime cada clave y valor.",
+          "boton_texto": "Ver Código",
+          "codigo": "person = {'name': 'Melanie', 'age': 21, 'city': 'Babahoyo'}\n\nprint('--- Iterating with .items() ---')\nfor key, value in person.items():\n    print(f'{key}: {value}')",
+          "terminal": "$ python ejercicio2.py\n--- Iterating with .items() ---\nname: Melanie\nage: 21\ncity: Babahoyo"
+        },
+        {
+          "id": "ej10_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Referencia vs copia",
+          "enunciado": "¿Qué pasa si haces copia=datos y luego copia['b']=2? ¿Por qué?",
+          "boton_texto": "Ver Código",
+          "codigo": "original = {'a': 1}\nref_copy = original\nreal_copy = original.copy()\n\nref_copy['b'] = 2\n\nprint('original =', original, '<- also changed!')\nprint('ref_copy =', ref_copy, '<- same object')\nprint('real_copy =', real_copy, '<- independent, unchanged')",
+          "terminal": "$ python ejercicio3.py\noriginal = {'a': 1, 'b': 2} <- also changed!\nref_copy = {'a': 1, 'b': 2} <- same object\nreal_copy = {'a': 1} <- independent, unchanged"
+        },
+        {
+          "id": "ej10_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Contador de palabras",
+          "enunciado": "Usa un diccionario para contar cuántas veces aparece cada palabra en una lista.",
+          "boton_texto": "Ver Código",
+          "codigo": "words = ['sun', 'moon', 'sun', 'star', 'moon', 'sun']\nfrequencies = {}\nfor word in words:\n    if word in frequencies:\n        frequencies[word] += 1\n    else:\n        frequencies[word] = 1\n\nprint('Original list:', words)\nprint('Calculated Frequencies:')\nfor word, count in frequencies.items():\n    print(f\"• '{word}': appears {count} time(s)\")",
+          "terminal": "$ python ejercicio4.py\nOriginal list: ['sun', 'moon', 'sun', 'star', 'moon', 'sun']\nCalculated Frequencies:\n• 'sun': appears 3 time(s)\n• 'moon': appears 2 time(s)\n• 'star': appears 1 time(s)"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Con qué símbolos se crean los diccionarios?",
+          "opciones": [
+            "[]",
+            "{}",
+            "()"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Cómo se accede a un valor en un diccionario?",
+          "opciones": [
+            "Usando índices numéricos",
+            "Usando claves",
+            "Usando operadores matemáticos"
+          ],
+          "correcta": 1,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Qué método permite obtener todas las claves de un diccionario?",
+          "opciones": [
+            "keys()",
+            "values()",
+            "items()"
+          ],
+          "correcta": 0,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "datos = {'a':1,'b':2}\nprint(datos['b'])",
+          "opciones": [
+            "1",
+            "2",
+            "b"
+          ],
+          "correcta": 1,
+          "xp": 90
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "persona = {'nombre':'Luis'}\npersona['edad'] = 25\nprint(persona)",
+          "opciones": [
+            "{'nombre':'Luis'}",
+            "{'edad':25}",
+            "{'nombre':'Luis','edad':25}"
+          ],
+          "correcta": 2,
+          "xp": 120
+        }
+      ]
+    },
+    "11": {
+      "titulo": " BLOQUE 11: CONJUNTOS (set)",
+      "badge": "Intermedio",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><ul class='list-disc pl-5 space-y-1'><li>Sin duplicados, sin orden garantizado.</li><li>Muy útil para eliminar repetidos y operaciones matemáticas de conjuntos.</li></ul><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mt-3'><span class='text-gray-400'>numeros = {1, 2, 2, 3, 3}&#10;print(numeros) <span class='text-gray-500'># {1, 2, 3} &larr; elimina duplicados</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Operaciones matemáticas</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-semibold text-white'>Unión:</span> <span class='font-mono text-yellow-400'>|</span> &oacute; <span class='font-mono text-yellow-400'>.union()</span></li><li><span class='font-semibold text-white'>Intersección:</span> <span class='font-mono text-yellow-400'>&amp;</span> &oacute; <span class='font-mono text-yellow-400'>.intersection()</span></li><li><span class='font-semibold text-white'>Diferencia:</span> <span class='font-mono text-yellow-400'>-</span> &oacute; <span class='font-mono text-yellow-400'>.difference()</span></li><li><span class='font-semibold text-white'>Dif. simétrica:</span> <span class='font-mono text-yellow-400'>^</span> &oacute; <span class='font-mono text-yellow-400'>.symmetric_difference()</span></li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Métodos</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>add(x)</span> &rarr; agregar elemento</li><li><span class='font-mono text-yellow-400'>remove(x)</span> &rarr; eliminar; lanza <span class='text-red-400 font-mono'>KeyError</span> si no existe</li><li><span class='font-mono text-yellow-400'>discard(x)</span> &rarr; eliminar; sin error si no existe</li><li><span class='font-mono text-yellow-400'>pop()</span> &rarr; eliminar y retornar aleatorio</li><li><span class='font-mono text-yellow-400'>issubset()</span> / <span class='font-mono text-yellow-400'>issuperset()</span> / <span class='font-mono text-yellow-400'>isdisjoint()</span></li></ul></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Ejemplos Prácticos</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'>A = {1, 2, 3, 4}&#10;B = {3, 4, 5, 6}&#10;&#10;print(A | B) <span class='text-gray-500'># {1, 2, 3, 4, 5, 6}</span>&#10;print(A &amp; B) <span class='text-gray-500'># {3, 4}</span>&#10;print(A - B) <span class='text-gray-500'># {1, 2}</span>&#10;print(A ^ B) <span class='text-gray-500'># {1, 2, 5, 6}</span></span></pre><p class='text-sm text-gray-400 mb-1'># Eliminar duplicados de una lista</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>lista = [1, 2, 2, 3, 3, 3]&#10;sin_dup = list(set(lista)) <span class='text-gray-500'># [1, 2, 3]</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej11_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Operaciones con conjuntos",
+          "enunciado": "Crea dos conjuntos y calcula unión, intersección y diferencia.",
+          "boton_texto": "Ver Código",
+          "codigo": "A = {1, 2, 3, 4, 5}\nB = {4, 5, 6, 7, 8}\n\nprint('Set A =', A)\nprint('Set B =', B)\nprint('Union (A | B) =', A | B)\nprint('Intersection (A & B) =', A & B)\nprint('Difference (A - B) =', A - B)",
+          "terminal": "$ python ejercicio1.py\nSet A = {1, 2, 3, 4, 5}\nSet B = {4, 5, 6, 7, 8}\nUnion (A | B) = {1, 2, 3, 4, 5, 6, 7, 8}\nIntersection (A & B) = {4, 5}\nDifference (A - B) = {1, 2, 3}"
+        },
+        {
+          "id": "ej11_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Eliminar duplicados",
+          "enunciado": "Elimina los duplicados de [1,2,2,3,3,3,4] usando set().",
+          "boton_texto": "Ver Código",
+          "codigo": "original_list = [1, 2, 2, 3, 3, 3, 4]\nno_duplicates = list(set(original_list))\nno_duplicates.sort()\n\nprint('Original list:', original_list)\nprint('After set():', no_duplicates)",
+          "terminal": "$ python ejercicio2.py\nOriginal list: [1, 2, 2, 3, 3, 3, 4]\nAfter set(): [1, 2, 3, 4]"
+        },
+        {
+          "id": "ej11_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Diferencia simétrica",
+          "enunciado": "Calcula (A|B) - (A&B). Explica el resultado.",
+          "boton_texto": "Ver Código",
+          "codigo": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\n\nunion = A | B\nintersection = A & B\nsym_diff_manual = union - intersection\nsym_diff_operator = A ^ B\n\nprint('A =', A, '| B =', B)\nprint('A | B =', union)\nprint('A & B =', intersection)\nprint('(A|B) - (A&B) =', sym_diff_manual)\nprint('Same as A ^ B =', sym_diff_operator)\nprint('Result = Symmetric difference: elements not shared.')",
+          "terminal": "$ python ejercicio3.py\nA = {1, 2, 3, 4} | B = {3, 4, 5, 6}\nA | B = {1, 2, 3, 4, 5, 6}\nA & B = {3, 4}\n(A|B) - (A&B) = {1, 2, 5, 6}\nSame as A ^ B = {1, 2, 5, 6}\nResult = Symmetric difference: elements not shared."
+        },
+        {
+          "id": "ej11_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Subconjunto y superconjunto",
+          "enunciado": "Verifica si un conjunto es subconjunto o superconjunto de otro.",
+          "boton_texto": "Ver Código",
+          "codigo": "set_a = {1, 2, 3}\nset_b = {1, 2, 3, 4, 5}\n\nprint('Set A:', set_a)\nprint('Set B:', set_b)\nprint('Set A is subset of B ->', set_a.issubset(set_b))\nprint('Set B is superset of A ->', set_b.issuperset(set_a))",
+          "terminal": "$ python ejercicio4.py\nSet A: {1, 2, 3}\nSet B: {1, 2, 3, 4, 5}\nSet A is subset of B -> True\nSet B is superset of A -> True"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Cómo se llama el tipo de dato de los conjuntos en Python?",
+          "opciones": [
+            "list",
+            "tuple",
+            "set"
+          ],
+          "correcta": 2,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué ocurre si agregamos elementos repetidos a un set?",
+          "opciones": [
+            "Se duplican",
+            "Genera error",
+            "Se almacenan una sola vez"
+          ],
+          "correcta": 2,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "datos = {1,1,2,2,3}\nprint(datos)",
+          "opciones": [
+            "{1,1,2,2,3}",
+            "{1,2,3}",
+            "[1,2,3]"
+          ],
+          "correcta": 1,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "letras = {'a','b'}\nletras.add('c')\nprint(letras)",
+          "opciones": [
+            "{'a','b'}",
+            "{'a','b','c'}",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 110
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "conjunto = {10,20,30}\nprint(len(conjunto))",
+          "opciones": [
+            "2",
+            "3",
+            "30"
+          ],
+          "correcta": 1,
+          "xp": 90
+        }
+      ]
+    },
+    "12": {
+      "titulo": " BLOQUE 12: EXCEPCIONES (try / except)",
+      "badge": "Intermedio",
+      "teoria_html": "<div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Estructura completa</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>try</span>:&#10;    <span class='text-gray-500'># código que puede fallar</span>&#10;<span class='text-yellow-400'>except</span> <span class='text-blue-400'>TipoError</span> <span class='text-yellow-400'>as</span> e:&#10;    <span class='text-gray-500'># manejar el error</span>&#10;<span class='text-yellow-400'>else</span>:&#10;    <span class='text-gray-500'># se ejecuta si NO hubo error</span>&#10;<span class='text-yellow-400'>finally</span>:&#10;    <span class='text-gray-500'># se ejecuta SIEMPRE</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Tipos de error comunes</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>ValueError</span> &rarr; valor inválido <span class='text-gray-400 font-mono'>(ej. int(\"abc\"))</span></li><li><span class='font-mono text-yellow-400'>TypeError</span> &rarr; tipo incorrecto <span class='text-gray-400 font-mono'>(str + int)</span></li><li><span class='font-mono text-yellow-400'>IndexError</span> &rarr; índice fuera de rango</li><li><span class='font-mono text-yellow-400'>KeyError</span> &rarr; clave no existe en dict/set</li><li><span class='font-mono text-yellow-400'>ZeroDivisionError</span> &rarr; división por cero</li><li><span class='font-mono text-yellow-400'>FileNotFoundError</span> &rarr; archivo no encontrado</li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Ejemplos</p><p class='text-sm text-gray-400 mb-1'># Múltiples excepciones</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>try</span>:&#10;    n = int(\"abc\")&#10;<span class='text-yellow-400'>except</span> <span class='text-blue-400'>ValueError</span> <span class='text-yellow-400'>as</span> e:&#10;    print(\"Error de conversión:\", e)</span></pre><p class='text-sm text-gray-400 mb-1'># raise manual</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>validar_edad</span>(edad):&#10;    <span class='text-yellow-400'>if</span> edad &lt; 0:&#10;        <span class='text-yellow-400'>raise</span> <span class='text-blue-400'>ValueError</span>(\"Edad inválida\")&#10;    <span class='text-yellow-400'>return</span> edad</span></pre><p class='text-sm text-gray-400 mb-1'># Excepción personalizada</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>MiError</span>(<span class='text-blue-400'>Exception</span>):&#10;    <span class='text-yellow-400'>pass</span>&#10;&#10;<span class='text-yellow-400'>raise</span> <span class='text-blue-400'>MiError</span>(\"Error personalizado\")</span></pre><p class='text-sm text-gray-400 mb-1'># assert</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>assert</span> x &gt; 0, \"Debe ser positivo\"</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej12_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Captura ValueError",
+          "enunciado": "Captura el ValueError al convertir input del usuario a int.",
+          "boton_texto": "Ver Código",
+          "codigo": "try:\n    number = int(input('Enter an integer: '))\n    print('Valid number:', number)\nexcept ValueError:\n    print('ValueError caught!')",
+          "terminal": "$ python ejercicio1.py\nEnter an integer: hola\nValueError caught!"
+        },
+        {
+          "id": "ej12_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Captura IndexError",
+          "enunciado": "Captura IndexError al acceder lista[5] en una lista de 3 elementos.",
+          "boton_texto": "Ver Código",
+          "codigo": "my_list = [10, 20, 30]\ntry:\n    result = my_list[5]\nexcept IndexError as e:\n    print('IndexError caught:', e)\n    print('Valid indices: 0, 1, 2 (or -3, -2, -1)')",
+          "terminal": "$ python ejercicio2.py\nIndexError caught: list index out of range\nValid indices: 0, 1, 2 (or -3, -2, -1)"
+        },
+        {
+          "id": "ej12_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · ValueError y ZeroDivisionError",
+          "enunciado": "Escribe un try/except que maneje tanto ValueError como ZeroDivisionError.",
+          "boton_texto": "Ver Código",
+          "codigo": "try:\n    number1 = int(input('Enter first number: '))\n    number2 = int(input('Enter second number: '))\n    result = number1 / number2\n    print('Result:', result)\nexcept ValueError:\n    print('ValueError detected!')\nexcept ZeroDivisionError:\n    print('Cannot divide by zero!')",
+          "terminal": "$ python ejercicio3.py\nEnter first number: 10\nEnter second number: 0\nCannot divide by zero!"
+        },
+        {
+          "id": "ej12_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Captura KeyError",
+          "enunciado": "Captura el KeyError al acceder una clave inexistente en un diccionario.",
+          "boton_texto": "Ver Código",
+          "codigo": "data = {'name': 'Sofia', 'age': 20}\ntry:\n    city = data['city']\n    print('City:', city)\nexcept KeyError:\n    print(\"Error: key 'city' does not exist.\")",
+          "terminal": "$ python ejercicio4.py\nError: key 'city' does not exist."
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué bloque contiene el código que puede generar un error?",
+          "opciones": [
+            "except",
+            "finally",
+            "try"
+          ],
+          "correcta": 2,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué bloque se ejecuta cuando ocurre una excepción?",
+          "opciones": [
+            "except",
+            "return",
+            "input"
+          ],
+          "correcta": 0,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Cuál es el objetivo principal de manejar excepciones?",
+          "opciones": [
+            "Evitar que el programa se detenga abruptamente",
+            "Hacer el código más lento",
+            "Eliminar variables automáticamente"
+          ],
+          "correcta": 0,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "try:\n   numero = int('abc')\nexcept:\n   print('Dato inválido')",
+          "opciones": [
+            "abc",
+            "Dato inválido",
+            "Error del sistema"
+          ],
+          "correcta": 1,
+          "xp": 110
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "try:\n   x = 5\n   print(x)\nexcept:\n   print('Error')",
+          "opciones": [
+            "5",
+            "Error",
+            "Nada"
+          ],
+          "correcta": 0,
+          "xp": 90
+        }
+      ]
+    },
+    "13": {
+      "titulo": " BLOQUE 13: DECORADORES",
+      "badge": "Avanzado",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 13: DECORADORES</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'>Un decorador es una función que recibe otra función, modifica su comportamiento y retorna una nueva función. Se aplica usando la sintaxis <span class='font-mono text-yellow-400'>@nombre_decorador</span> justo antes de definir la función objetivo.</p></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Estructura básica</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>mi_decorador</span>(funcion_original):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>wrapper</span>(*args, **kwargs):&#10;        print(\"Antes de ejecutar\")&#10;        resultado = funcion_original(*args, **kwargs)&#10;        print(\"Después de ejecutar\")&#10;        <span class='text-yellow-400'>return</span> resultado&#10;    <span class='text-yellow-400'>return</span> wrapper&#10;&#10;<span class='text-yellow-400'>@mi_decorador</span>&#10;<span class='text-yellow-400'>def</span> <span class='text-blue-400'>saludar</span>():&#10;    print(\"Hola mundo\")&#10;&#10;saludar()&#10;<span class='text-gray-500'># Antes de ejecutar</span>&#10;<span class='text-gray-500'># Hola mundo</span>&#10;<span class='text-gray-500'># Después de ejecutar</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Ejemplo práctico: Validación</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>validar_division</span>(funcion):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>wrapper</span>(a, b):&#10;        <span class='text-yellow-400'>if</span> b == 0:&#10;            print(\"Error: división por cero\")&#10;            <span class='text-yellow-400'>return</span> <span class='text-red-400 font-semibold'>None</span>&#10;        <span class='text-yellow-400'>return</span> funcion(a, b)&#10;    <span class='text-yellow-400'>return</span> wrapper&#10;&#10;<span class='text-yellow-400'>@validar_division</span>&#10;<span class='text-yellow-400'>def</span> <span class='text-blue-400'>dividir</span>(a, b):&#10;    <span class='text-yellow-400'>return</span> a / b&#10;&#10;print(dividir(10, 2)) <span class='text-gray-500'># 5.0</span>&#10;print(dividir(10, 0)) <span class='text-gray-500'># Error: división por cero</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Usos reales</p><ul class='list-disc pl-5 space-y-1'><li>Validar datos antes de ejecutar una lógica interna.</li><li>Controlar accesos y permisos de usuario <span class='text-gray-400'>(ej. autenticación en Django/Flask)</span>.</li><li>Registrar auditorías, telemetría o logs de ejecución.</li><li>Medir el tiempo exacto que tarda en completarse una función.</li></ul></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej13_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Decorador simple",
+          "enunciado": "Crea un decorador que imprima 'Iniciando...' antes de ejecutar la función.",
+          "boton_texto": "Ver Código",
+          "codigo": "def starting_decorator(func):\n    def wrapper():\n        print('Iniciando...')\n        func()\n    return wrapper\n\n@starting_decorator\ndef greet():\n    print('Hello!')\n\ngreet()",
+          "terminal": "$ python ejercicio1.py\nIniciando...\nHello!"
+        },
+        {
+          "id": "ej13_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Decorador con validación",
+          "enunciado": "Crea un decorador que verifique que el argumento sea positivo antes de calcular su cuadrado.",
+          "boton_texto": "Ver Código",
+          "codigo": "def positive_check(func):\n    def wrapper(n):\n        if n <= 0:\n            print('Number must be positive.')\n        else:\n            return func(n)\n    return wrapper\n\n@positive_check\ndef square(n):\n    return n ** 2\n\nprint('square(4) =', square(4))\nprint('square(-3) =', square(-3))",
+          "terminal": "$ python ejercicio2.py\nsquare(4) = 16\nNumber must be positive."
+        },
+        {
+          "id": "ej13_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Decorador log",
+          "enunciado": "Analiza: @log def suma(a,b). ¿Qué imprime suma(2,3)?",
+          "boton_texto": "Ver Código",
+          "codigo": "def log(func):\n    def wrapper(a, b):\n        print('Calling function...')\n        return func(a, b)\n    return wrapper\n\n@log\ndef suma(a, b):\n    return a + b\n\nprint('Result:', suma(2, 3))",
+          "terminal": "$ python ejercicio3.py\nCalling function...\nResult: 5"
+        },
+        {
+          "id": "ej13_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Decorador uppercase",
+          "enunciado": "Crea un decorador que convierta el texto retornado por una función a mayúsculas.",
+          "boton_texto": "Ver Código",
+          "codigo": "def uppercase_decorator(func):\n    def wrapper():\n        text = func()\n        return text.upper()\n    return wrapper\n\n@uppercase_decorator\ndef message():\n    return 'welcome to python'\n\nprint('Original text: welcome to python')\nprint('Modified text:', message())",
+          "terminal": "$ python ejercicio4.py\nOriginal text: welcome to python\nModified text: WELCOME TO PYTHON"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué es un decorador en Python?",
+          "opciones": [
+            "Una variable especial",
+            "Una función que modifica otra función",
+            "Un tipo de bucle"
+          ],
+          "correcta": 1,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Qué símbolo se utiliza para aplicar un decorador?",
+          "opciones": [
+            "#",
+            "@",
+            "&"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Cuál es el propósito principal de un decorador?",
+          "opciones": [
+            "Eliminar funciones",
+            "Agregar funcionalidades a una función",
+            "Crear listas automáticas"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "def decorador(func):\n   def wrapper():\n      print('Inicio')\n      func()\n   return wrapper\n\n@decorador\ndef saludo():\n   print('Hola')\n\nsaludo()",
+          "opciones": [
+            "Hola",
+            "Inicio Hola",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 130
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "def decorador(func):\n   def wrapper():\n      print('Ejecutando')\n      func()\n   return wrapper\n\n@decorador\ndef mensaje():\n   print('Python')\n\nmensaje()",
+          "opciones": [
+            "Python",
+            "Ejecutando Python",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 140
+        }
+      ]
+    },
+    "14": {
+      "titulo": "BLOQUE 14: UNPACKING (DESEMPAQUETADO)",
+      "badge": "Intermedio",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 14: UNPACKING (DESEMPAQUETADO)</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'><span class='font-semibold text-yellow-400'>Unpacking</span> consiste en extraer valores individuales de una estructura de datos (como listas, tuplas o diccionarios) y asignarlos directamente a variables independientes de una sola vez.</p></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Desempaquetado Básico</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>a, b = [1, 2]&#10;a, b, c = (1, 2, 3)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Con operador <span class='font-mono text-yellow-400'>*</span> (Extended Unpacking)</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>primero, *resto, ultimo = [1, 2, 3, 4, 5]&#10;<span class='text-gray-500'># primero=1, resto=[2,3,4], ultimo=5</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>En Funciones y Combinación</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>def</span> <span class='text-blue-400'>suma</span>(a, b, c):&#10;    <span class='text-yellow-400'>return</span> a + b + c&#10;&#10;numeros = [1, 2, 3]&#10;suma(*numeros) <span class='text-gray-500'># equivale a pasar: suma(1, 2, 3)</span>&#10;&#10;dict1 = {\"a\": 1}&#10;dict2 = {\"b\": 2}&#10;combinado = {**dict1, **dict2} <span class='text-gray-500'># {\"a\": 1, \"b\": 2}</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>En Bucles</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>coordenadas = [(1, 2), (3, 4), (5, 6)]&#10;<span class='text-yellow-400'>for</span> x, y <span class='text-yellow-400'>in</span> coordenadas:&#10;    print(f\"x={x}, y={y}\")</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej14_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Tuple unpacking",
+          "enunciado": "Desempaqueta (10, 20, 30, 40) → primera, *mitad, ultima.",
+          "boton_texto": "Ver Código",
+          "codigo": "data = (10, 20, 30, 40)\nprimera, *mitad, ultima = data\nprint('Tuple:', data)\nprint('primera =', primera)\nprint('mitad   =', mitad)\nprint('ultima  =', ultima)",
+          "terminal": "$ python ejercicio1.py\nTuple: (10, 20, 30, 40)\nprimera = 10\nmitad   = [20, 30]\nultima  = 40"
+        },
+        {
+          "id": "ej14_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · *list en función",
+          "enunciado": "Usa *lista para pasar [2,3,4] como argumentos a multiplicar(a,b,c).",
+          "boton_texto": "Ver Código",
+          "codigo": "def multiply(a, b, c):\n    return a * b * c\n\nargs = [2, 3, 4]\nresult = multiply(*args)\nprint('List:', args)\nprint('Call: multiply(*args) ->', result)",
+          "terminal": "$ python ejercicio2.py\nList: [2, 3, 4]\nCall: multiply(*args) -> 24"
+        },
+        {
+          "id": "ej14_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Combinar diccionarios",
+          "enunciado": "Combina dos diccionarios usando ** sin sobrescribir el original.",
+          "boton_texto": "Ver Código",
+          "codigo": "def combine_dicts(d1, d2):\n    return {**d1, **d2}\n\ndict1 = {'name': 'Ana', 'age': 22}\ndict2 = {'city': 'Quito', 'active': True}\ncombined = combine_dicts(dict1, dict2)\n\nprint('dict1 =', dict1)\nprint('dict2 =', dict2)\nprint('Combined =', combined)\nprint('dict1 unchanged =', dict1 == {'name': 'Ana', 'age': 22})",
+          "terminal": "$ python ejercicio3.py\ndict1 = {'name': 'Ana', 'age': 22}\ndict2 = {'city': 'Quito', 'active': True}\nCombined = {'name': 'Ana', 'age': 22, 'city': 'Quito', 'active': True}\ndict1 unchanged = True"
+        },
+        {
+          "id": "ej14_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · Swap con unpacking",
+          "enunciado": "Intercambia dos variables usando desempaquetado.",
+          "boton_texto": "Ver Código",
+          "codigo": "a, b = 5, 10\nprint('Original: a =', a, ', b =', b)\na, b = b, a\nprint('After swap: a =', a, ', b =', b)",
+          "terminal": "$ python ejercicio4.py\nOriginal: a = 5 , b = 10\nAfter swap: a = 10 , b = 5"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué permite hacer el desempaquetado (unpacking) en Python?",
+          "opciones": [
+            "Eliminar variables",
+            "Asignar elementos de una colección a variables",
+            "Crear excepciones"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué símbolo se utiliza comúnmente para desempaquetar múltiples elementos?",
+          "opciones": [
+            "*",
+            "#",
+            "@"
+          ],
+          "correcta": 0,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Qué ocurre si el número de variables no coincide con los elementos?",
+          "opciones": [
+            "Python ignora los extras",
+            "Se genera un error",
+            "Los convierte automáticamente"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "numeros = [1,2,3]\na,b,c = numeros\nprint(c)",
+          "opciones": [
+            "1",
+            "2",
+            "3"
+          ],
+          "correcta": 2,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "valores = [10,20,30,40]\nprimero,*medio,ultimo = valores\nprint(medio)",
+          "opciones": [
+            "[20,30]",
+            "20",
+            "30"
+          ],
+          "correcta": 0,
+          "xp": 130
+        }
+      ]
+    },
+    "15": {
+      "titulo": "BLOQUE 15: FUNCIONES DE ORDEN SUPERIOR",
+      "badge": "Intermedio",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 15: FUNCIONES DE ORDEN SUPERIOR</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'>Una función de orden superior es aquella que <span class='font-semibold text-yellow-400'>recibe otra función como argumento</span>, <span class='font-semibold text-yellow-400'>devuelve una función</span> como resultado, o ambas cosas.</p></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>map()</span></p><p class='mb-3'>Aplica una función de forma individual a cada uno de los elementos de una colección.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>numeros = [1, 2, 3, 4]&#10;cuadrados = list(map(<span class='text-yellow-400'>lambda</span> x: x**2, numeros))&#10;<span class='text-gray-500'># [1, 4, 9, 16]</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>filter()</span></p><p class='mb-3'>Filtra y conserva los elementos que cumplan una condición específica dada por una función <span class='text-gray-400'>(retorna True)</span>.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>pares = list(filter(<span class='text-yellow-400'>lambda</span> x: x % 2 == 0, numeros))&#10;<span class='text-gray-500'># [2, 4]</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'><span class='font-mono text-yellow-400'>reduce()</span></p><p class='mb-3'>Reduce los elementos de la colección de forma acumulativa a un único valor final.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>from</span> functools <span class='text-yellow-400'>import</span> reduce&#10;&#10;suma = reduce(<span class='text-yellow-400'>lambda</span> x, y: x + y, numeros)&#10;<span class='text-gray-500'># 10 &rarr; proceso: 1+2=3, 3+3=6, 6+4=10</span></span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Combinación</p><p class='text-sm text-gray-300 mb-3'>Podemos anidar estas operaciones para procesar datos complejos en una sola expresión:</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>numeros = [1, 2, 3, 4, 5, 6]&#10;&#10;<span class='text-gray-500'># Obtener el cuadrado solo de los números pares</span>&#10;resultado = list(&#10;    map(<span class='text-yellow-400'>lambda</span> x: x**2,&#10;        filter(<span class='text-yellow-400'>lambda</span> x: x % 2 == 0, numeros))&#10;)&#10;<span class='text-gray-500'># [4, 16, 36]</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej15_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · map()",
+          "enunciado": "Usa map() para incrementar en 1 cada elemento de [2,4,6].",
+          "boton_texto": "Ver Código",
+          "codigo": "original = [2, 4, 6]\nresult = list(map(lambda x: x + 1, original))\nprint('Original:', original)\nprint('After map:', result)",
+          "terminal": "$ python ejercicio1.py\nOriginal: [2, 4, 6]\nAfter map: [3, 5, 7]"
+        },
+        {
+          "id": "ej15_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · filter()",
+          "enunciado": "Usa filter() para obtener los mayores a 3 de [1,2,3,4,5].",
+          "boton_texto": "Ver Código",
+          "codigo": "original = [1, 2, 3, 4, 5]\nresult = list(filter(lambda x: x > 3, original))\nprint('Original:', original)\nprint('After filter (x > 3):', result)",
+          "terminal": "$ python ejercicio2.py\nOriginal: [1, 2, 3, 4, 5]\nAfter filter (x > 3): [4, 5]"
+        },
+        {
+          "id": "ej15_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · reduce()",
+          "enunciado": "Usa reduce() para multiplicar todos los elementos de [1,2,3,4].",
+          "boton_texto": "Ver Código",
+          "codigo": "from functools import reduce\noriginal = [1, 2, 3, 4]\nresult = reduce(lambda x, y: x * y, original)\nprint('List:', original)\nprint('Final result:', result)",
+          "terminal": "$ python ejercicio3.py\nList: [1, 2, 3, 4]\nFinal result: 24"
+        },
+        {
+          "id": "ej15_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · sorted con key",
+          "enunciado": "Usa sorted() con key=lambda para ordenar palabras por longitud.",
+          "boton_texto": "Ver Código",
+          "codigo": "words = ['sun', 'star', 'moon', 'sea']\nordered = sorted(words, key=lambda p: len(p))\nprint('Original list:', words)\nprint('Result (by length):', ordered)",
+          "terminal": "$ python ejercicio4.py\nOriginal list: ['sun', 'star', 'moon', 'sea']\nResult (by length): ['sun', 'sea', 'star', 'moon']"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué es una función de orden superior en Python?",
+          "opciones": [
+            "Una función que solo usa bucles",
+            "Una función que recibe o devuelve otras funciones",
+            "Una función que crea diccionarios"
+          ],
+          "correcta": 1,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Cuál de estas funciones es un ejemplo de función de orden superior?",
+          "opciones": [
+            "print()",
+            "map()",
+            "input()"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "pregunta": "¿Qué puede hacer una función de orden superior?",
+          "opciones": [
+            "Trabajar con otras funciones",
+            "Eliminar variables automáticamente",
+            "Convertir listas en cadenas"
+          ],
+          "correcta": 0,
+          "xp": 80
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "numeros = [1,2,3]\nresultado = list(map(lambda x: x*2, numeros))\nprint(resultado)",
+          "opciones": [
+            "[1,2,3]",
+            "[2,4,6]",
+            "[1,4,9]"
+          ],
+          "correcta": 1,
+          "xp": 140
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "datos = [1,2,3,4]\nresultado = list(filter(lambda x: x%2==0, datos))\nprint(resultado)",
+          "opciones": [
+            "[1,3]",
+            "[2,4]",
+            "[1,2,3,4]"
+          ],
+          "correcta": 1,
+          "xp": 150
+        }
+      ]
+    },
+    "16": {
+      "titulo": "BLOQUE 16: ARCHIVOS Y JSON",
+      "badge": "Intermedio",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 16: ARCHIVOS Y JSON</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Modos de apertura</p><ul class='list-disc pl-5 space-y-1'><li><span class='font-mono text-yellow-400'>\"r\"</span> &rarr; lectura</li><li><span class='font-mono text-yellow-400'>\"w\"</span> &rarr; escritura <span class='text-gray-400'>(sobrescribe el archivo por completo)</span></li><li><span class='font-mono text-yellow-400'>\"a\"</span> &rarr; <span class='italic'>append</span> <span class='text-gray-400'>&mdash; agrega el contenido al final</span></li><li><span class='font-mono text-yellow-400'>\"x\"</span> &rarr; creación exclusiva <span class='text-gray-400'>(lanza error si el archivo ya existe)</span></li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Lectura y escritura de texto</p><p class='text-sm text-gray-400 mb-1'># Escribir</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>with</span> open(\"archivo.txt\", \"w\") <span class='text-yellow-400'>as</span> f:&#10;    f.write(\"Hola mundo\\n\")&#10;    f.write(\"Segunda línea\\n\")</span></pre><p class='text-sm text-gray-400 mb-1'># Leer todo el contenido</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>with</span> open(\"archivo.txt\", \"r\") <span class='text-yellow-400'>as</span> f:&#10;    contenido = f.read()&#10;    print(contenido)</span></pre><p class='text-sm text-gray-400 mb-1'># Leer línea a línea (Eficiente en memoria)</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>with</span> open(\"archivo.txt\", \"r\") <span class='text-yellow-400'>as</span> f:&#10;    <span class='text-yellow-400'>for</span> linea <span class='text-yellow-400'>in</span> f:&#10;        print(linea.strip())</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Manejo de JSON</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre mb-4'><span class='text-gray-400'><span class='text-yellow-400'>import</span> json&#10;&#10;<span class='text-gray-500'># Guardar estructura en un archivo JSON</span>&#10;datos = {\"nombre\": \"Juan\", \"edad\": 25, \"activo\": <span class='text-yellow-400'>True</span>}&#10;<span class='text-yellow-400'>with</span> open(\"datos.json\", \"w\") <span class='text-yellow-400'>as</span> f:&#10;    json.dump(datos, f, indent=2)&#10;&#10;<span class='text-gray-500'># Cargar y parsear un archivo JSON</span>&#10;<span class='text-yellow-400'>with</span> open(\"datos.json\", \"r\") <span class='text-yellow-400'>as</span> f:&#10;    cargado = json.load(f)&#10;    print(cargado[\"nombre\"]) <span class='text-gray-500'># Juan</span></span></pre><p class='text-sm text-gray-400 mb-1'># serializar listas de objetos</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'>usuarios = [&#10;    {\"nombre\": \"Ana\", \"edad\": 20},&#10;    {\"nombre\": \"Luis\", \"edad\": 30}&#10;]&#10;<span class='text-yellow-400'>with</span> open(\"usuarios.json\", \"w\") <span class='text-yellow-400'>as</span> f:&#10;    json.dump(usuarios, f)</span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej16_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Escritura y lectura de archivo",
+          "enunciado": "Escribe 'Python' en un archivo y léelo.",
+          "boton_texto": "Ver Código",
+          "codigo": "with open('exercise1.txt', 'w') as f:\n    f.write('Python\\n')\n    f.write('Is awesome!\\n')\n\nwith open('exercise1.txt', 'r') as f:\n    content = f.read()\n\nprint('Written to: exercise1.txt')\nprint('Content read back:')\nprint(content)",
+          "terminal": "$ python ejercicio1.py\nWritten to: exercise1.txt\nContent read back:\nPython\nIs awesome!"
+        },
+        {
+          "id": "ej16_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Guardar y cargar JSON",
+          "enunciado": "Guarda {\"x\":10, \"y\":20} en JSON y vuelve a cargarlo.",
+          "boton_texto": "Ver Código",
+          "codigo": "import json\n\ndata = {'x': 10, 'y': 20}\nwith open('exercise2.json', 'w') as f:\n    json.dump(data, f)\n\nwith open('exercise2.json', 'r') as f:\n    loaded = json.load(f)\n\nprint('Saved:', data)\nprint('Loaded back:', loaded)\nprint('x =', loaded['x'], '| y =', loaded['y'])",
+          "terminal": "$ python ejercicio2.py\nSaved: {'x': 10, 'y': 20}\nLoaded back: {'x': 10, 'y': 20}\nx = 10 | y = 20"
+        },
+        {
+          "id": "ej16_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Lista de usuarios en JSON",
+          "enunciado": "Guarda una lista de 2 usuarios en JSON, carga y recorre con for.",
+          "boton_texto": "Ver Código",
+          "codigo": "import json\n\nusers = [\n    {'name': 'Ana', 'age': 20},\n    {'name': 'Luis', 'age': 30}\n]\n\nwith open('exercise3.json', 'w') as f:\n    json.dump(users, f)\n\nwith open('exercise3.json', 'r') as f:\n    loaded_users = json.load(f)\n\nprint('Saved', len(loaded_users), 'users to exercise3.json')\nprint('Users loaded:')\nfor i, user in enumerate(loaded_users):\n    print(f'[{i}] Name: {user[\"name\"]} | Age: {user[\"age\"]}')",
+          "terminal": "$ python ejercicio3.py\nSaved 2 users to exercise3.json\nUsers loaded:\n[0] Name: Ana | Age: 20\n[1] Name: Luis | Age: 30"
+        },
+        {
+          "id": "ej16_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · JSON anidado",
+          "enunciado": "Guarda un dict con curso y lista de estudiantes en JSON, carga y recorre.",
+          "boton_texto": "Ver Código",
+          "codigo": "import json\n\ndata = {\n    'curso': 'Python Básico',\n    'estudiantes': [\n        {'nombre': 'Ana', 'edad': 20},\n        {'nombre': 'Luis', 'edad': 30},\n        {'nombre': 'María', 'edad': 25}\n    ]\n}\n\nwith open('exercise4.json', 'w') as f:\n    json.dump(data, f)\n\nwith open('exercise4.json', 'r') as f:\n    loaded_data = json.load(f)\n\nprint('Curso:', loaded_data['curso'])\nprint('Estudiantes:')\nfor i, est in enumerate(loaded_data['estudiantes']):\n    print(f'[{i}] Nombre: {est[\"nombre\"]} | Edad: {est[\"edad\"]}')",
+          "terminal": "$ python ejercicio4.py\nCurso: Python Básico\nEstudiantes:\n[0] Nombre: Ana | Edad: 20\n[1] Nombre: Luis | Edad: 30\n[2] Nombre: María | Edad: 25"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué función se utiliza para abrir archivos en Python?",
+          "opciones": [
+            "file()",
+            "open()",
+            "read()"
+          ],
+          "correcta": 1,
+          "xp": 50
+        },
+        {
+          "pregunta": "¿Qué formato utiliza JSON para almacenar datos?",
+          "opciones": [
+            "Texto estructurado en clave-valor",
+            "Imágenes",
+            "Código compilado"
+          ],
+          "correcta": 0,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Qué modo se utiliza para leer archivos?",
+          "opciones": [
+            "\"w\"",
+            "\"a\"",
+            "\"r\""
+          ],
+          "correcta": 2,
+          "xp": 80
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "archivo = open('datos.txt','w')\narchivo.write('Hola')\narchivo.close()\nprint('Archivo guardado')",
+          "opciones": [
+            "Hola",
+            "Archivo guardado",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "import json\npersona = {'nombre':'Ana'}\nprint(json.dumps(persona))",
+          "opciones": [
+            "{\"nombre\": \"Ana\"}",
+            "Ana",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 130
+        }
+      ]
+    },
+    "17": {
+      "titulo": "BLOQUE 17: MIXINS",
+      "badge": "Avanzado",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 17: MIXINS</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Concepto</p><p class='mb-3'>Un <span class='font-semibold text-yellow-400'>Mixin</span> es una clase secundaria diseñada exclusivamente para proveer métodos y funcionalidades específicas a otras clases mediante herencia múltiple, sin el objetivo de ser instanciada por sí sola. Esto promueve la reutilización y evita la duplicidad de código.</p><p class='text-sm text-amber-400 mb-2'>&and; Regla de estilo: Por convención, el nombre de estas clases siempre debe terminar con el sufijo <span class='font-mono bg-gray-800 px-1 py-0.5 rounded text-white'>Mixin</span>.</p></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Ejemplo práctico</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>ValidacionMixin</span>:&#10;    <span class='text-gray-500'>\"\"\"Clase auxiliar &mdash; no se instancia sola.\"\"\"</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>validar_nombre</span>(self, nombre):&#10;        <span class='text-yellow-400'>if</span> <span class='text-yellow-400'>not</span> nombre:&#10;            <span class='text-yellow-400'>raise</span> <span class='text-blue-400'>ValueError</span>(\"Nombre vacío\")&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>validar_edad</span>(self, edad):&#10;        <span class='text-yellow-400'>if</span> edad &lt; 0:&#10;            <span class='text-yellow-400'>raise</span> <span class='text-blue-400'>ValueError</span>(\"Edad inválida\")&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>SistemaEstudiantes</span>(<span class='text-blue-400'>ValidacionMixin</span>):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self):&#10;        self.estudiantes = []&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>registrar</span>(self, nombre, edad):&#10;        self.validar_nombre(nombre) <span class='text-gray-500'># Método heredado del Mixin</span>&#10;        self.validar_edad(edad)     <span class='text-gray-500'># Método heredado del Mixin</span>&#10;        self.estudiantes.append({\"nombre\": nombre, \"edad\": edad})&#10;&#10;sistema = SistemaEstudiantes()&#10;sistema.registrar(\"Daniel\", 20)</span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>MRO &mdash; Orden de Resolución de Métodos</p><p class='mb-3'>Python gestiona la herencia múltiple utilizando el algoritmo C3 para determinar el <span class='font-semibold text-white'>MRO (Method Resolution Order)</span>, buscando los atributos y métodos estrictamente de izquierda a derecha en la declaración de la clase.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>A</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>metodo</span>(self): print(\"A\")&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>B</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>metodo</span>(self): print(\"B\")&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>C</span>(<span class='text-blue-400'>A</span>, <span class='text-blue-400'>B</span>): <span class='text-gray-500'># Hereda primero de A y luego de B</span>&#10;    <span class='text-yellow-400'>pass</span>&#10;&#10;C().metodo() <span class='text-gray-500'># Imprime: A (MRO evalúa el orden de izquierda a derecha)</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej17_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · PromedioMixin",
+          "enunciado": "Crea PromedioMixin con calcular_promedio(notas) e intégralo en Estudiante.",
+          "boton_texto": "Ver Código",
+          "codigo": "class PromedioMixin:\n    def calcular_promedio(self, notas):\n        return sum(notas) / len(notas)\n\nclass Estudiante(PromedioMixin):\n    def __init__(self, name, notas):\n        self.name = name\n        self.notas = notas\n\n    def mostrar_promedio(self):\n        avg = self.calcular_promedio(self.notas)\n        return f'{self.name}: notes={self.notas} average={avg:.1f}'\n\nstudents = [\n    Estudiante('Ana', [8, 9, 10]),\n    Estudiante('Luis', [6, 7, 5]),\n    Estudiante('Sofia', [10, 10, 9])\n]\nfor s in students:\n    print(s.mostrar_promedio())",
+          "terminal": "$ python ejercicio1.py\nAna: notes=[8, 9, 10] average=9.0\nLuis: notes=[6, 7, 5] average=6.0\nSofia: notes=[10, 10, 9] average=9.7"
+        },
+        {
+          "id": "ej17_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · ValidacionMixin",
+          "enunciado": "Agrega validar_email y validar_edad al mixin y úsalo en registrar().",
+          "boton_texto": "Ver Código",
+          "codigo": "class ValidacionMixin:\n    def validar_email(self, email):\n        return '@' in email and '.com' in email\n    def validar_edad(self, edad):\n        return edad >= 18\n\nclass Usuario(ValidacionMixin):\n    def __init__(self, name, email, edad):\n        self.name = name\n        self.email = email\n        self.edad = edad\n    def registrar(self):\n        return self.validar_email(self.email), self.validar_edad(self.edad)\n\nusers = [\n    Usuario('Ana', 'ana@gmail.com', 25),\n    Usuario('Luis', 'luisgmail', 17),\n    Usuario('Sol', 'sol@hotmail.com', 16)\n]\nfor u in users:\n    print(u.name, u.registrar())",
+          "terminal": "$ python ejercicio2.py\nAna (True, True)\nLuis (False, False)\nSol (True, False)"
+        },
+        {
+          "id": "ej17_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · ExportarMixin",
+          "enunciado": "Crea ExportarMixin con exportar_json y exportar_csv e intégralo en Reporte.",
+          "boton_texto": "Ver Código",
+          "codigo": "import json\n\nclass ExportarMixin:\n    def exportar_json(self, datos):\n        return json.dumps(datos, indent=2)\n    def exportar_csv(self, datos):\n        headers = list(datos[0].keys())\n        rows = [','.join(headers)]\n        for row in datos:\n            rows.append(','.join(str(row[h]) for h in headers))\n        return '\\n'.join(rows)\n\nclass Reporte(ExportarMixin):\n    def __init__(self, title, datos):\n        self.title = title\n        self.datos = datos\n\nventas = [\n    {'product': 'Laptop', 'qty': 2, 'price': 900},\n    {'product': 'Mouse', 'qty': 5, 'price': 25}\n]\nreport = Reporte('Sales Report', ventas)\nprint(report.exportar_json(ventas))\nprint(report.exportar_csv(ventas))",
+          "terminal": "$ python ejercicio3.py\n[\n  {\n    \"product\": \"Laptop\",\n    \"qty\": 2,\n    \"price\": 900\n  },\n  {\n    \"product\": \"Mouse\",\n    \"qty\": 5,\n    \"price\": 25\n  }\n]\nproduct,qty,price\nLaptop,2,900\nMouse,5,25"
+        },
+        {
+          "id": "ej17_4",
+          "tipo": "codigo",
+          "tag": "Ejercicio 4 · LoggerMixin",
+          "enunciado": "Usa LoggerMixin para exportar resultado de una operación.",
+          "boton_texto": "Ver Código",
+          "codigo": "import json\n\nclass LoggerMixin:\n    def log_to_json(self, data, filename='exercise4_log.json'):\n        with open(filename, 'w') as f:\n            json.dump(data, f, indent=2)\n        return filename\n\nclass Operacion(LoggerMixin):\n    def __init__(self, a, b):\n        self.a = a\n        self.b = b\n    def sumar(self):\n        return self.a + self.b\n\nop = Operacion(7, 5)\nresultado = op.sumar()\nfilepath = op.log_to_json({'a': op.a, 'b': op.b, 'resultado': resultado})\nprint('Operación:', op.a, '+', op.b, '=', resultado)\nprint('Resultado exportado a:', filepath)",
+          "terminal": "$ python ejercicio4.py\nOperación: 7 + 5 = 12\nResultado exportado a: exercise4_log.json"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué es un mixin en Python?",
+          "opciones": [
+            "Una estructura de repetición",
+            "Una clase que añade funcionalidades reutilizables",
+            "Un tipo de variable"
+          ],
+          "correcta": 1,
+          "xp": 70
+        },
+        {
+          "pregunta": "¿Cuál es el objetivo principal de los mixins?",
+          "opciones": [
+            "Duplicar código",
+            "Reutilizar funcionalidades entre clases",
+            "Eliminar métodos automáticamente"
+          ],
+          "correcta": 1,
+          "xp": 80
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "class MensajeMixin:\n   def mensaje(self):\n      return 'Mixin activo'\n\nclass Sistema(MensajeMixin):\n   pass\n\ns = Sistema()\nprint(s.mensaje())",
+          "opciones": [
+            "Mixin activo",
+            "Sistema",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 140
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué mostrará este programa?",
+          "codigo": "class LoggerMixin:\n   def log(self):\n      print('Guardando datos')\n\nclass App(LoggerMixin):\n   pass\n\napp = App()\napp.log()",
+          "opciones": [
+            "Guardando datos",
+            "LoggerMixin",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 150
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "class A:\n   def mostrar(self):\n      print('Clase A')\n\nclass B(A):\n   pass\n\nobj = B()\nobj.mostrar()",
+          "opciones": [
+            "Clase A",
+            "Clase B",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 120
+        }
+      ]
+    },
+    "18": {
+      "titulo": "BLOQUE 18: PRINCIPIOS DE POO Y CONCEPTOS AVANZADOS",
+      "badge": "Avanzado",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 18: PRINCIPIOS DE POO Y CONCEPTOS AVANZADOS</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>1. Abstracción</p><p class='mb-3'>Mostrar únicamente las características esenciales de un objeto y ocultar las complejidades del funcionamiento interno al usuario.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>Calculadora</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>sumar</span>(self, a, b): <span class='text-yellow-400'>return</span> a + b&#10;&#10;calc = Calculadora()&#10;print(calc.sumar(5, 3)) <span class='text-gray-500'># No importa cómo se calcula internamente</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>2. Encapsulamiento</p><p class='mb-3'>Proteger y restringir el acceso directo a los datos internos de un objeto mediante atributos privados <span class='text-gray-400 font-mono'>(__prefijo)</span>.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>Cuenta</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self):&#10;        self.__saldo = 0 <span class='text-gray-500'># Privado (doble guion bajo)</span>&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>depositar</span>(self, valor):&#10;        self.__saldo += valor&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>ver_saldo</span>(self):&#10;        <span class='text-yellow-400'>return</span> self.__saldo&#10;&#10;cuenta = Cuenta()&#10;cuenta.depositar(100)&#10;print(cuenta.ver_saldo()) <span class='text-gray-500'># 100</span>&#10;print(cuenta.__saldo)     <span class='text-red-500'># &cross; AttributeError</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>3. Herencia</p><p class='mb-3'>Mecanismo para crear nuevas clases basadas en clases existentes, permitiendo reutilizar y extender su comportamiento.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>Persona</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, nombre):&#10;        self.nombre = nombre&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Cliente</span>(<span class='text-blue-400'>Persona</span>):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, nombre, correo):&#10;        <span class='text-yellow-400'>super</span>().__init__(nombre)&#10;        self.correo = correo&#10;&#10;cli = Cliente(\"Daniel\", \"d@mail.com\")&#10;print(cli.nombre, cli.correo)</span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>4. Polimorfismo</p><p class='mb-3'>Capacidad de múltiples objetos de distintas clases para responder a un mismo mensaje o método con comportamientos específicos independientes.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>Animal</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>sonido</span>(self): <span class='text-yellow-400'>pass</span>&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Perro</span>(<span class='text-blue-400'>Animal</span>):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>sonido</span>(self):&#10;        <span class='text-yellow-400'>super</span>().sonido()&#10;        print(\"Ladra\")&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Gato</span>(<span class='text-blue-400'>Animal</span>):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>sonido</span>(self): print(\"Maulla\")&#10;&#10;<span class='text-yellow-400'>for</span> animal <span class='text-yellow-400'>in</span> [Perro(), Gato()]:&#10;    animal.sonido() <span class='text-gray-500'># Mismo método, diferente comportamiento</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>5. Property (Getters y Setters)</p><p class='mb-3'>Uso de decoradores nativos para interceptar, validar y controlar la lectura y modificación de los atributos de una instancia.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>class</span> <span class='text-blue-400'>Persona</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self):&#10;        self.__edad = 0&#10;&#10;    <span class='text-yellow-400'>@property</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>edad</span>(self):&#10;        <span class='text-yellow-400'>return</span> self.__edad&#10;&#10;    <span class='text-yellow-400'>@edad.setter</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>edad</span>(self, valor):&#10;        <span class='text-yellow-400'>if</span> valor &lt; 0: <span class='text-yellow-400'>raise</span> <span class='text-blue-400'>ValueError</span>(\"Edad inválida\")&#10;        self.__edad = valor&#10;&#10;p = Persona()&#10;p.edad = 25&#10;print(p.edad) <span class='text-gray-500'># 25</span></span></pre></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>6. Clases Abstractas e Interfaces</p><p class='mb-3'>Definen contratos de diseño obligatorios utilizando el módulo <span class='font-mono text-yellow-400'>abc</span>. Las clases hijas no podrán instanciarse a menos que implementen todos sus métodos abstractos.</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>from</span> abc <span class='text-yellow-400'>import</span> ABC, abstractmethod&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>ICrud</span>(<span class='text-blue-400'>ABC</span>):&#10;    <span class='text-yellow-400'>@abstractmethod</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>crear</span>(self): <span class='text-yellow-400'>pass</span>&#10;    <span class='text-yellow-400'>@abstractmethod</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>listar</span>(self): <span class='text-yellow-400'>pass</span>&#10;    <span class='text-yellow-400'>@abstractmethod</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>actualizar</span>(self): <span class='text-yellow-400'>pass</span>&#10;    <span class='text-yellow-400'>@abstractmethod</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>eliminar</span>(self): <span class='text-yellow-400'>pass</span>&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>ClienteService</span>(<span class='text-blue-400'>ICrud</span>):&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>crear</span>(self): print(\"Cliente creado\")&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>listar</span>(self): print(\"Listado\")&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>actualizar</span>(self): print(\"Actualizado\")&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>eliminar</span>(self): print(\"Eliminado\")</span></pre></section><section class='bg-gray-800 p-4 rounded-lg my-4'><p class='font-semibold text-cyan-400 mb-2'>Resumen de Principios</p><ul class='list-disc pl-5 space-y-1 text-gray-300'><li><span class='font-semibold text-white'>Abstracción</span> &rarr; Ocultar complejidad algorítmica.</li><li><span class='font-semibold text-white'>Encapsulamiento</span> &rarr; Proteger estados y restringir alcances.</li><li><span class='font-semibold text-white'>Herencia</span> &rarr; Reutilizar y jerarquizar código base.</li><li><span class='font-semibold text-white'>Polimorfismo</span> &rarr; Un solo método, múltiples respuestas dinámicas.</li><li><span class='font-semibold text-white'>Property</span> &rarr; Control robusto de lectura y escritura.</li><li><span class='font-semibold text-white'>Abstractas / Interfaces</span> &rarr; Forzar e imponer contratos de diseño estructurados.</li></ul></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej18_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Clase abstracta",
+          "enunciado": "Crea clase Triangulo que implemente area() de una clase abstracta Figura.",
+          "boton_texto": "Ver Código",
+          "codigo": "from abc import ABC, abstractmethod\n\nclass Figura(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Triangulo(Figura):\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n    def area(self):\n        return (self.base * self.altura) / 2\n\ntri = Triangulo(10, 5)\nprint('Área del triángulo:', tri.area())",
+          "terminal": "$ python ejercicio1.py\nÁrea del triángulo: 25.0"
+        },
+        {
+          "id": "ej18_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · @property con setter",
+          "enunciado": "Agrega @property con setter a Producto para validar precio >= 0.",
+          "boton_texto": "Ver Código",
+          "codigo": "class Producto:\n    def __init__(self, nombre, precio):\n        self.nombre = nombre\n        self._precio = precio\n\n    @property\n    def precio(self):\n        return self._precio\n\n    @precio.setter\n    def precio(self, valor):\n        if valor < 0:\n            raise ValueError('El precio no puede ser negativo.')\n        self._precio = valor\n\np = Producto('Laptop', 1000)\nprint('Precio inicial:', p.precio)\np.precio = 1200\nprint('Precio actualizado:', p.precio)",
+          "terminal": "$ python ejercicio2.py\nPrecio inicial: 1000\nPrecio actualizado: 1200"
+        },
+        {
+          "id": "ej18_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Herencia Animal",
+          "enunciado": "Crea jerarquía: Animal → Perro, Gato, Vaca; cada uno con su propio sonido().",
+          "boton_texto": "Ver Código",
+          "codigo": "class Animal:\n    def sonido(self):\n        return 'Sonido genérico'\n\nclass Perro(Animal):\n    def sonido(self):\n        return 'Guau'\n\nclass Gato(Animal):\n    def sonido(self):\n        return 'Miau'\n\nclass Vaca(Animal):\n    def sonido(self):\n        return 'Muuu'\n\nanimales = [Perro(), Gato(), Vaca()]\nfor a in animales:\n    print(a.__class__.__name__, '->', a.sonido())",
+          "terminal": "$ python ejercicio3.py\nPerro -> Guau\nGato -> Miau\nVaca -> Muuu"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué principio permite ocultar detalles internos de una clase?",
+          "opciones": [
+            "Polimorfismo",
+            "Encapsulamiento",
+            "Iteración"
+          ],
+          "correcta": 1,
+          "xp": 80
+        },
+        {
+          "pregunta": "¿Qué principio permite que una clase herede características de otra?",
+          "opciones": [
+            "Herencia",
+            "Abstracción",
+            "Sobrecarga"
+          ],
+          "correcta": 0,
+          "xp": 90
+        },
+        {
+          "pregunta": "¿Qué es el polimorfismo?",
+          "opciones": [
+            "La capacidad de usar un mismo método de distintas formas",
+            "La creación automática de variables",
+            "La eliminación de objetos"
+          ],
+          "correcta": 0,
+          "xp": 100
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "class Animal:\n   def sonido(self):\n      print('Sonido genérico')\n\nclass Perro(Animal):\n   pass\n\np = Perro()\np.sonido()",
+          "opciones": [
+            "Sonido genérico",
+            "Perro",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 130
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "class Ave:\n   def volar(self):\n      print('Volando')\n\nclass Aguila(Ave):\n   def volar(self):\n      print('Águila volando alto')\n\na = Aguila()\na.volar()",
+          "opciones": [
+            "Volando",
+            "Águila volando alto",
+            "Error"
+          ],
+          "correcta": 1,
+          "xp": 150
+        }
+      ]
+    },
+    "19": {
+      "titulo": "BLOQUE 19: RELACIONES UML EN CÓDIGO",
+      "badge": "Avanzado",
+      "teoria_html": "<p class='font-semibold text-white text-lg mb-4'>BLOQUE 19: RELACIONES UML EN CÓDIGO</p><div class='space-y-6'><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Resumen de Relaciones UML</p><ul class='list-disc pl-5 space-y-1 text-gray-300'><li><span class='font-semibold text-white'>Asociación</span> &rarr; Una clase <span class='italic text-yellow-400'>USA</span> otra temporalmente. <span class='text-gray-400 font-mono'>(Ej: Venta recibe Empresa en un método)</span></li><li><span class='font-semibold text-white'>Agregación</span> &rarr; Una clase <span class='italic text-yellow-400'>CONTIENE</span> objetos independientes externos. El ciclo de vida no depende del contenedor. <span class='text-gray-400 font-mono'>(Ej: Venta recibe un Cliente ya existente)</span></li><li><span class='font-semibold text-white'>Composición</span> &rarr; Una clase <span class='italic text-yellow-400'>CREA</span> objetos de manera interna. Si el contenedor se destruye, los objetos internos también. <span class='text-gray-400 font-mono'>(Ej: Venta instancia DetalleVenta internamente)</span></li><li><span class='font-semibold text-white'>Herencia</span> &rarr; Una clase <span class='italic text-yellow-400'>ES</span> una especialización de otra. <span class='text-gray-400 font-mono'>(Ej: class Cliente(Persona))</span></li><li><span class='font-semibold text-white'>Interfaz / Realización</span> &rarr; Una clase <span class='italic text-yellow-400'>CUMPLE</span> un contrato o estructura de comportamiento obligatoria. <span class='text-gray-400 font-mono'>(Ej: class Venta(ICrud))</span></li></ul></section><section><p class='font-semibold text-white border-b border-gray-700 pb-1 mb-2'>Ejemplo Integrado de Código</p><pre class='bg-gray-900 p-3 rounded font-mono text-sm text-green-400 block whitespace-pre'><span class='text-gray-400'><span class='text-yellow-400'>from</span> abc <span class='text-yellow-400'>import</span> ABC, abstractmethod&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>ICrud</span>(<span class='text-blue-400'>ABC</span>):&#10;    <span class='text-yellow-400'>@abstractmethod</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>crear</span>(self): <span class='text-yellow-400'>pass</span>&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Empresa</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, nombre):&#10;        self.razonsocial = nombre&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Persona</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, id, nombre):&#10;        self.id = id&#10;        self.nombre = nombre&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Cliente</span>(<span class='text-blue-400'>Persona</span>): <span class='text-gray-500'># ===&gt; HERENCIA</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, id, nombre, correo):&#10;        <span class='text-yellow-400'>super</span>().__init__(id, nombre)&#10;        self.correo = correo&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Producto</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, codigo, nombre, precio):&#10;        self.codigo = codigo&#10;        self.nombre = nombre&#10;        self.precio = precio&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>DetalleVenta</span>:&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, producto, cantidad):&#10;        self.producto = producto&#10;        self.cantidad = cantidad&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>subtotal</span>(self):&#10;        <span class='text-yellow-400'>return</span> self.producto.precio * self.cantidad&#10;&#10;<span class='text-yellow-400'>class</span> <span class='text-blue-400'>Venta</span>(<span class='text-blue-400'>ICrud</span>): <span class='text-gray-500'># ===&gt; INTERFAZ / REALIZACIÓN</span>&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>__init__</span>(self, cliente): <span class='text-gray-500'># ===&gt; AGREGACIÓN (Objeto externo pasa al constructor)</span>&#10;        self.cliente = cliente&#10;        self.detalles = []&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>agregar</span>(self, producto, cantidad):&#10;        <span class='text-gray-500'># ===&gt; COMPOSICIÓN (El detalle se crea aquí dentro)</span>&#10;        self.detalles.append(DetalleVenta(producto, cantidad))&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>crear</span>(self, emp):&#10;        print(\"Empresa:\", emp.razonsocial) <span class='text-gray-500'># ===&gt; ASOCIACIÓN (Usa la clase Empresa)</span>&#10;        print(\"Venta creada\")&#10;&#10;    <span class='text-yellow-400'>def</span> <span class='text-blue-400'>total</span>(self):&#10;        <span class='text-yellow-400'>return</span> sum(d.subtotal() <span class='text-yellow-400'>for</span> d <span class='text-yellow-400'>in</span> self.detalles)&#10;&#10;cli = Cliente(\"001\", \"Daniel\", \"d@mail.com\")&#10;p1 = Producto(\"P01\", \"Laptop\", 900)&#10;p2 = Producto(\"P02\", \"Mouse\", 25)&#10;&#10;venta = Venta(cli)&#10;venta.agregar(p1, 1)&#10;venta.agregar(p2, 2)&#10;&#10;emp = Empresa(\"SuperMaxi\")&#10;venta.crear(emp)&#10;&#10;print(\"Cliente:\", venta.cliente.nombre)&#10;print(\"Total:\", venta.total()) <span class='text-gray-500'># 950</span></span></pre></section></div>",
+      "ejercicios": [
+        {
+          "id": "ej19_1",
+          "tipo": "codigo",
+          "tag": "Ejercicio 1 · Relaciones UML",
+          "enunciado": "Identifica y nombra todas las relaciones UML del ejemplo integrado.",
+          "boton_texto": "Ver Código",
+          "codigo": "# Ejemplo conceptual UML\n# Persona -- Empleado (Herencia)\n# Factura -- DetalleFactura (Composición)\n# Cliente -- Factura (Asociación)\n\nprint('Relaciones UML:')\nprint('1. Herencia: Empleado ES una Persona')\nprint('2. Composición: Factura CONTIENE DetalleFactura')\nprint('3. Asociación: Cliente TIENE Factura')",
+          "terminal": "$ python ejercicio1.py\nRelaciones UML:\n1. Herencia: Empleado ES una Persona\n2. Composición: Factura CONTIENE DetalleFactura\n3. Asociación: Cliente TIENE Factura"
+        },
+        {
+          "id": "ej19_2",
+          "tipo": "codigo",
+          "tag": "Ejercicio 2 · Herencia Empleado",
+          "enunciado": "Agrega clase Empleado(Persona) con salario. ¿Qué relación es?",
+          "boton_texto": "Ver Código",
+          "codigo": "class Persona:\n    def __init__(self, nombre, edad):\n        self.nombre = nombre\n        self.edad = edad\n\nclass Empleado(Persona):\n    def __init__(self, nombre, edad, salario):\n        super().__init__(nombre, edad)\n        self.salario = salario\n\nemp = Empleado('Ana', 25, 1200)\nprint(emp.nombre, emp.edad, emp.salario)",
+          "terminal": "$ python ejercicio2.py\nAna 25 1200\n(Relación: Herencia — Empleado ES una Persona)"
+        },
+        {
+          "id": "ej19_3",
+          "tipo": "codigo",
+          "tag": "Ejercicio 3 · Composición Factura",
+          "enunciado": "Crea la clase Factura con composición hacia DetalleFactura.",
+          "boton_texto": "Ver Código",
+          "codigo": "class DetalleFactura:\n    def __init__(self, producto, cantidad, precio):\n        self.producto = producto\n        self.cantidad = cantidad\n        self.precio = precio\n    def subtotal(self):\n        return self.cantidad * self.precio\n\nclass Factura:\n    def __init__(self, numero):\n        self.numero = numero\n        self.detalles = []\n    def agregar_detalle(self, detalle):\n        self.detalles.append(detalle)\n    def total(self):\n        return sum(d.subtotal() for d in self.detalles)\n\nf = Factura(101)\nf.agregar_detalle(DetalleFactura('Laptop', 1, 900))\nf.agregar_detalle(DetalleFactura('Mouse', 2, 25))\nprint('Factura Nº', f.numero, 'Total =', f.total())",
+          "terminal": "$ python ejercicio3.py\nFactura Nº 101 Total = 950"
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué representan las relaciones UML en programación?",
+          "opciones": [
+            "Conexiones entre clases",
+            "Tipos de variables",
+            "Operadores matemáticos"
+          ],
+          "correcta": 0,
+          "xp": 60
+        },
+        {
+          "pregunta": "¿Qué relación UML representa herencia?",
+          "opciones": [
+            "Asociación",
+            "Generalización",
+            "Composición"
+          ],
+          "correcta": 1,
+          "xp": 80
+        },
+        {
+          "pregunta": "¿Qué relación indica que una clase utiliza a otra?",
+          "opciones": [
+            "Dependencia",
+            "Encapsulamiento",
+            "Polimorfismo"
+          ],
+          "correcta": 0,
+          "xp": 90
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "¿Qué imprimirá este código?",
+          "codigo": "class Motor:\n   def encender(self):\n      print('Motor encendido')\n\nclass Auto:\n   def __init__(self):\n      self.motor = Motor()\n\na = Auto()\na.motor.encender()",
+          "opciones": [
+            "Motor encendido",
+            "Auto",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 140
+        },
+        {
+          "tipo": "salida",
+          "pregunta": "Predice la salida:",
+          "codigo": "class Persona:\n   def hablar(self):\n      print('Hola')\n\nclass Estudiante(Persona):\n   pass\n\ne = Estudiante()\ne.hablar()",
+          "opciones": [
+            "Hola",
+            "Estudiante",
+            "Error"
+          ],
+          "correcta": 0,
+          "xp": 130
+        }
+      ]
+    }
+  }
+}

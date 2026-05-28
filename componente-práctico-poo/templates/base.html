@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Interactiva de POO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        pre {
+            overflow-x: auto !important;
+            white-space: pre !important;
+            max-width: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-bold text-teal-400">🐍 POO Learning</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="/learning" class="hover:text-teal-400 transition">Inicio</a>
+                    <a href="/nosotros" class="hover:text-teal-400 transition">Acerca de nosotros</a>
+                    <a href="/contacto" class="hover:text-teal-400 transition">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

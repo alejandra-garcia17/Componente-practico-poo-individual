@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-8">
+    
+    <div class="flex items-center justify-between">
+        <a href="/learning" class="text-xs font-mono text-gray-400 hover:text-teal-400 transition">
+            ← VOLVER AL CAMINO DE APRENDIZAJE
+        </a>
+    </div>
+
+    <div class="border-b border-gray-700 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-3 py-1 rounded-full">
+            {{ bloque.badge }}
+        </span>
+        <h1 class="text-3xl font-extrabold text-white mt-2">
+            {{ bloque.titulo }}
+        </h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <div class="lg:col-span-5 bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl h-fit">
+            <h2 class="text-xl font-bold text-teal-300 mb-4 flex items-center gap-2">
+                📚 Marco Teórico
+            </h2>
+            <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                {{ bloque.teoria_html|safe }}
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                💻 Ejercicios del Compendio
+            </h2>
+
+            {% for ej in bloque.ejercicios %}
+            <div class="bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden shadow-lg">
+                <button onclick="toggleEjercicio('{{ ej.id }}')" class="w-full flex justify-between items-center p-5 bg-gray-750 hover:bg-gray-700/50 transition">
+                    <div class="text-left">
+                        <span class="text-xs font-bold text-teal-400 block uppercase tracking-wider">{{ ej.tag }}</span>
+                        <span class="font-semibold text-gray-100 text-sm sm:text-base">{{ ej.enunciado }}</span>
+                    </div>
+                    <span id="badge-{{ ej.id }}" class="text-xs font-mono bg-gray-900 border border-gray-600 text-gray-400 px-3 py-1 rounded-lg">
+                        {{ ej.boton_texto }}
+                    </span>
+                </button>
+                
+                <div id="{{ ej.id }}" class="hidden border-t border-gray-700 bg-gray-950">
+                    {% if ej.tipo == 'codigo' %}
+                    <div class="p-4 font-mono text-xs overflow-x-auto border-b border-gray-900">
+                        <div class="text-gray-500 mb-2"># Código de la guía oficial</div>
+                        <pre class="text-gray-300 leading-relaxed">{{ ej.codigo }}</pre>
+                    </div>
+                    <div class="bg-black p-4 font-mono text-xs">
+                        <div class="flex items-center gap-1.5 text-gray-500 mb-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                            <span class="ml-2 text-[10px] uppercase font-bold tracking-wider text-gray-600">Terminal Simulada</span>
+                        </div>
+                        <pre class="text-green-400 font-bold leading-relaxed">{{ ej.terminal }}</pre>
+                    </div>
+
+                    {% elif ej.tipo == 'analisis' %}
+                    <div class="p-5 space-y-4">
+                        <p class="text-gray-400 text-xs uppercase font-bold tracking-wider">✓ Clases sugeridas:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            {% for clase in ej.solucion_clases %}
+                            <div class="bg-gray-900 p-3 rounded-xl border border-gray-800 text-center text-sm font-mono text-teal-300">
+                                {{ clase }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <p class="text-gray-400 text-xs italic mt-2">{{ ej.nota }}</p>
+                    </div>
+
+                    {% elif ej.tipo == 'concepto' %}
+                    <div class="p-5 text-sm leading-relaxed text-gray-300">
+                        <blockquote class="border-l-4 border-emerald-500 bg-emerald-950/20 p-3 rounded-r-lg text-emerald-300">
+                            {{ ej.explicacion|safe }}
+                        </blockquote>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl space-y-6 mt-8">
+        <div class="border-b border-gray-700 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-xl font-black text-white flex items-center gap-2">
+                🎯 Pon a prueba tu aprendizaje
+            </h2>
+            <span id="question-counter" class="text-xs font-mono text-gray-400">Pregunta 1 de {{ bloque.cuestionario|length }}</span>
+        </div>
+
+        <div class="w-full bg-gray-900 rounded-full h-3.5 p-0.5 border border-gray-750">
+            <div id="progress-bar" class="bg-gradient-to-r from-teal-500 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <div class="space-y-6">
+            {% for q in bloque.cuestionario %}
+            {% set pregunta_idx = loop.index0 %}
+            <div id="q-box-{{ pregunta_idx }}" class="question-block space-y-4 {% if not loop.first %}hidden{% endif %}">
+                
+                <h3 class="text-base font-bold text-gray-100">
+                    <span class="text-teal-400 font-mono"># </span>{{ q.pregunta }}
+                </h3>
+                
+                {% if q.codigo %}
+                <div class="bg-black/60 border border-gray-950 rounded-xl p-4 font-mono text-xs overflow-x-auto my-3 shadow-inner">
+                    <div class="flex items-center gap-1 text-gray-600 mb-2 select-none">
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-teal-500/70">Código a analizar</span>
+                    </div>
+                    <pre class="text-gray-300 leading-relaxed">{{ q.codigo }}</pre>
+                </div>
+                {% endif %}
+                
+                <div class="grid grid-cols-1 gap-2">
+                    {% for opcion in q.opciones %}
+                    <button onclick="seleccionarOpcion('{{ pregunta_idx }}', '{{ loop.index0 }}', '{{ q.correcta }}', '{{ q.xp }}')" 
+                            id="opt-{{ pregunta_idx }}-{{ loop.index0 }}"
+                            class="option-btn w-full text-left bg-gray-900 hover:bg-gray-750 border border-gray-700 p-4 rounded-xl text-sm transition font-medium flex items-center justify-between group">
+                        <span>{{ opcion }}</span>
+                        <span class="text-xs font-mono text-gray-500 group-hover:text-teal-400 transition">Seleccionar</span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div id="quiz-results" class="hidden text-center py-6 space-y-4">
+                <div class="inline-flex p-4 bg-teal-500/10 text-teal-400 rounded-full text-3xl">🎉</div>
+                <h3 class="text-xl font-black text-white">¡Bloque Completado con Éxito!</h3>
+                <p class="text-gray-400 text-sm max-w-sm mx-auto">Has visualizado y resuelto los contenidos exigidos por la cátedra de POO.</p>
+                
+                <div class="bg-gray-950 border border-gray-800 p-4 rounded-xl inline-block min-w-[180px]">
+                    <span class="text-xs font-mono text-teal-400 block uppercase tracking-wider font-bold">Recompensa Obtenida</span>
+                    <span id="earned-xp" class="text-3xl font-black text-white font-mono">0 <span class="text-sm text-teal-400">XP</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script del colapsable clásico para los ejercicios guiados
+    function toggleEjercicio(id) {
+        const contenedor = document.getElementById(id);
+        const badge = document.getElementById('badge-' + id);
+        contenedor.classList.toggle('hidden');
+        if (contenedor.classList.contains('hidden')) {
+            badge.innerText = "Ver Contenido";
+            badge.classList.remove('bg-teal-500/20', 'text-teal-300', 'border-teal-500/50');
+            badge.classList.add('bg-gray-900', 'text-gray-400', 'border-gray-600');
+        } else {
+            badge.innerText = "Ocultar";
+            badge.classList.remove('bg-gray-900', 'text-gray-400', 'border-gray-600');
+            badge.classList.add('bg-teal-500/20', 'text-teal-300', 'border-teal-500/50');
+        }
+    }
+
+    // Lógica interactiva del cuestionario Duolingo inferior
+    const totalPreguntas = parseInt('{{ bloque.cuestionario|length }}');
+    let preguntaActual = 0;
+    let xpGanadaEnBloque = 0;
+
+    function seleccionarOpcion(preguntaIdx, opcionIdx, idxCorrecto, xpValor) {
+        const botones = document.querySelectorAll(`#q-box-${preguntaIdx} .option-btn`);
+        botones.forEach(btn => btn.disabled = true);
+
+        const botonSeleccionado = document.getElementById(`opt-${preguntaIdx}-${opcionIdx}`);
+
+        // Forzamos que ambos valores se procesen obligatoriamente como enteros base 10
+        if (parseInt(opcionIdx, 10) === parseInt(idxCorrecto, 10)) {
+            botonSeleccionado.classList.remove('bg-gray-900', 'border-gray-700');
+            botonSeleccionado.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-300');
+            xpGanadaEnBloque += parseInt(xpValor, 10);
+        } else {
+            botonSeleccionado.classList.remove('bg-gray-900', 'border-gray-700');
+            botonSeleccionado.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-300');
+            
+            const botonCorrecto = document.getElementById(`opt-${preguntaIdx}-${idxCorrecto}`);
+            if(botonCorrecto) {
+                botonCorrecto.classList.remove('bg-gray-900', 'border-gray-700');
+                botonCorrecto.classList.add('bg-emerald-950/40', 'border-emerald-600/60', 'text-emerald-400');
+            }
+        }
+
+        setTimeout(() => {
+            document.getElementById(`q-box-${preguntaIdx}`).classList.add('hidden');
+            preguntaActual++;
+
+            const porcentajeProgreso = (preguntaActual / totalPreguntas) * 100;
+            document.getElementById('progress-bar').style.width = `${porcentajeProgreso}%`;
+
+            if (preguntaActual < totalPreguntas) {
+                document.getElementById(`q-box-${preguntaActual}`).classList.remove('hidden');
+                document.getElementById('question-counter').innerText = `Pregunta ${preguntaActual + 1} de ${totalPreguntas}`;
+            } else {
+                document.getElementById('question-counter').innerText = "¡Misión Cumplida!";
+                document.getElementById('quiz-results').classList.remove('hidden');
+                document.getElementById('earned-xp').innerHTML = `+${xpGanadaEnBloque} <span class="text-sm text-teal-400">XP</span>`;
+                
+                let currentTotalXp = parseInt(localStorage.getItem('poo_total_xp') || '0');
+                localStorage.setItem('poo_total_xp', currentTotalXp + xpGanadaEnBloque);
+            }
+        }, 1200);
+    }
+</script>
+{% endblock %}
